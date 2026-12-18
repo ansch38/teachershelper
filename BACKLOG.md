@@ -4,10 +4,10 @@
 
 **19.12.2026 · Punkt 47 · Branch `main`**
 
-- **Ergebnis** — Version 0.2.0 in `pages/about.js` und `service-worker.js` für das erste öffentliche Release vorbereitet. `BACKLOG.md` aktualisiert.
-- **Prüfung** — Versionsprüfung für v0.2.0 bestanden. Das entpackte ZIP öffnet das Dashboard in Chrome mit leerem Profil.
-- **Offen** — Veröffentlichung und Downloadprüfung, Punkte 46, 48 und 49 sowie die Geräteprüfungen. Keine offenen Versionsfragen.
-- **Nächster Schritt** — Nach erfolgreicher Tag-Prüfung das Release veröffentlichen und das ZIP erneut herunterladen.
+- **Ergebnis** — Version 0.2.0 in `pages/about.js` und `service-worker.js` aktualisiert und [v0.2.0](https://github.com/ansch38/teachershelper/releases/tag/v0.2.0) veröffentlicht. `BACKLOG.md` aktualisiert.
+- **Prüfung** — Lokale Prüfung und beide GitHub-Prüfungen bestanden. Release-Link erreichbar, ZIP nach Download bytegleich. Das entpackte ZIP öffnet das Dashboard in Chrome mit leerem Profil.
+- **Offen** — Punkte 46, 48 und 49 sowie die Geräteprüfungen. Keine offenen Versionsfragen.
+- **Nächster Schritt** — Punkt 46 umsetzen und den Klassenhinweis bei ausgeblendetem Stundenplan prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -287,8 +287,8 @@
 ## 47. Ersten Release im neuen GitHub-Repository veröffentlichen
 
 - [x] Versionsnummer, Datum und Änderungen auf der Infoseite für den ersten Release in `ansch38/teachershelper` festlegen.
-- [ ] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
-- [ ] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
+- [x] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
+- [x] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
 
 ## 48. Daten auf dem Gerät sichern und später wiederherstellen
 
