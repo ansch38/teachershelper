@@ -2,8 +2,8 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
-        version: "0.2.0-dev",
-        date: "2026-12-18",
+        version: "0.2.0",
+        date: "2026-12-19",
         features: ["Der Lehrerhelfer lässt sich als Web-App zum Home-Bildschirm hinzufügen und nach der Einrichtung offline öffnen."],
         improvements: ["Die Einstellungen zeigen, ob die App offline bereit ist und ob ein Update vorliegt."]
     },

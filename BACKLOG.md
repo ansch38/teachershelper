@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**19.12.2026 · Punkte 46–49 · Branch `main`**
+**19.12.2026 · Punkt 47 · Branch `main`**
 
-- **Ergebnis** — In `BACKLOG.md` die Punkte 46–48 um den Hinweis auf möglichen Datenverlust beim Löschen von Websitedaten ergänzt (Punkt 49). Keine Programmänderung.
-- **Prüfung** — `storage.js` speichert Einträge in `localStorage`. Der Hinweis unterscheidet Websitedaten vom Cache für Programmdateien.
-- **Offen** — Die Punkte 46–49 sowie die Praxisprüfungen auf iPad und Beamer stehen aus.
-- **Nächster Schritt** — Den Hinweis mit der Sicherungsfunktion aus Punkt 48 verbinden und beim Öffnen sowie nach dem Speichern testen.
+- **Ergebnis** — Version 0.2.0 in `pages/about.js` und `service-worker.js` für das erste öffentliche Release vorbereitet. `BACKLOG.md` aktualisiert.
+- **Prüfung** — Versionsprüfung für v0.2.0 bestanden. Das entpackte ZIP öffnet das Dashboard in Chrome mit leerem Profil.
+- **Offen** — Veröffentlichung und Downloadprüfung, Punkte 46, 48 und 49 sowie die Geräteprüfungen. Keine offenen Versionsfragen.
+- **Nächster Schritt** — Nach erfolgreicher Tag-Prüfung das Release veröffentlichen und das ZIP erneut herunterladen.
 
 ## 1. Durchzählfunktion
 
@@ -286,7 +286,7 @@
 
 ## 47. Ersten Release im neuen GitHub-Repository veröffentlichen
 
-- [ ] Versionsnummer, Datum und Änderungen auf der Infoseite für den ersten Release in `ansch38/teachershelper` festlegen.
+- [x] Versionsnummer, Datum und Änderungen auf der Infoseite für den ersten Release in `ansch38/teachershelper` festlegen.
 - [ ] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
 - [ ] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
 
