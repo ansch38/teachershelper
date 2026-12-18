@@ -1,0 +1,279 @@
+# Backlog für den Lehrerhelfer
+
+## Aktueller Stand
+
+**19.12.2026 · Punkte 39, 43 und 45 · Branch `main`**
+
+- **Ergebnis** — Eigenständiger Projektstand ohne Übernahme alter Commits. `pages/about.js` verweist auf das neue Repository und führt Version 0.1.0 als Archivstand. Cache-Version in `service-worker.js` erhöht. `README.md` und `.nojekyll` bereiten GitHub Pages vor. `BACKLOG.md` aktualisiert.
+- **Prüfung** — Unter /teachershelper/ wurden alle zwölf Module, die Updatefunktion, ein abgelehntes unvollständiges Update und der Offline-Neustart mit fiktiven Daten in Chrome geprüft. Ein Gerätetest steht aus.
+- **Offen** — iPad-Installation, Datenübernahme und Lesbarkeit am Beamer prüfen.
+- **Nächster Schritt** — Den aktuellen Stand mit einer Testklasse auf einem iPad prüfen.
+
+## 1. Durchzählfunktion
+
+- [x] Eine große, gut lesbare Zahl mittig auf dem Bildschirm anzeigen.
+- [x] Mit jedem Druck auf **+** die Zahl um eins erhöhen und mit **−** um eins verringern.
+
+## 2. Kalender mit eigenen Einträgen
+
+- [x] Einen Tag im Kalender auswählen und dort einen oder mehrere Einträge anlegen.
+- [x] Gespeicherte Einträge auch nach dem Neuladen am richtigen Datum anzeigen.
+- [x] Einträge bearbeiten und löschen können.
+
+## 3. Symbole im Stundenplan
+
+- [x] Für jede Unterrichtsstunde ein Symbol auswählen, wechseln oder entfernen können.
+- [x] Das Symbol zusammen mit dem vorhandenen Text speichern und in der Wochen- und Tagesansicht anzeigen.
+
+## 4. Tagesansicht im Stundenplan
+
+- [x] Zwischen Wochen- und Tagesansicht wechseln können.
+- [x] In der Tagesansicht Datum, Wochentag und alle Stunden des ausgewählten Tages in der richtigen Reihenfolge anzeigen.
+- [x] Zum vorherigen und nächsten Tag wechseln können.
+
+## 5. Einmalige Änderungen im Stundenplan
+
+- [x] Beim Bearbeiten einer Stunde zwischen „Nur an diesem Datum“ und „Jede Woche“ wählen können.
+- [x] Einmalige Änderungen in beiden Ansichten kennzeichnen und nur am gewählten Datum anzeigen.
+- [x] Eine einmalige Änderung zurücknehmen können, sodass wieder der reguläre Eintrag erscheint.
+
+**Beispiel für eine Vertretung:** Am Mittwoch übernimmt eine Kollegin die dritte Stunde. Die Änderung gilt nur für diesen Mittwoch. In der folgenden Woche erscheint automatisch wieder der reguläre Unterricht.
+
+## 6. Aktuell laufende Unterrichtsstunde anzeigen
+
+- [x] Beginn und Ende jeder Unterrichtsstunde festlegen können.
+- [x] Anhand von Datum und Uhrzeit ermitteln, welche Stunde gerade läuft. Einmalige Änderungen wie Vertretungen berücksichtigen.
+- [x] Die laufende Stunde in der Tages- und Wochenansicht für heute hervorheben und die Markierung automatisch aktualisieren.
+- [x] In Pausen „Pause“ anzeigen. Außerhalb der Unterrichtszeiten und in Freistunden keine Stunde hervorheben.
+
+## 7. Zahl des Tages
+
+- [x] „Zahl des Tages“ als eigenen Menüpunkt hinzufügen.
+- [x] Die Klassenstufe auswählbar machen und für jede Stufe einen passenden Zahlenraum festlegen.
+- [x] Pro Kalendertag und Klassenstufe eine Zahl zufällig aus dem jeweiligen Zahlenraum auswählen.
+- [x] Die Zahl für denselben Tag und dieselbe Klassenstufe beibehalten, auch nach dem Neuladen oder einem Wechsel der Klassenstufe.
+- [x] Bei jeder neuen Ziehung die zuletzt für diese Klassenstufe gezogene Zahl ausschließen, auch nach einem Neustart.
+
+## 8. Farbdesign und Symbole überarbeiten
+
+- [x] Für alle Module eine schlichte Farbpalette mit gedeckten Pastelltönen festlegen.
+- [x] In der Navigation und auf Schaltflächen einheitliche, filigrane Symbole mit feinen Linien verwenden.
+- [x] Karten und Dialoge mit dezenten Rahmen, zurückhaltenden Schatten und einheitlichen Abständen gestalten.
+- [x] Die laufende Stunde, einmalige Änderungen und ausgewählte Felder auch ohne Farbe erkennbar machen.
+- [ ] Die Lesbarkeit auf einem echten Beamer prüfen. Die rechnerisch geprüften Farbpaare erreichen mindestens 6,1 zu 1.
+
+## 9. Pausenzeiten im Stundenplan flexibel anpassen
+
+- [x] Beginn und Ende jeder Pause zwischen zwei Unterrichtsstunden individuell einstellen und speichern können.
+- [x] Auf Überschneidungen mit Unterrichtsstunden hinweisen und direkt aufeinanderfolgende Stunden ohne Pause zulassen.
+- [x] Pausen mit ihren Uhrzeiten in der Tages- und Wochenansicht anzeigen und die laufende Pause hervorheben.
+
+## 10. Einstellungen für den Stundenplan bündeln
+
+- [x] Oben rechts auf der Stundenplanseite ein Zahnrad mit der Beschriftung „Einstellungen“ für Screenreader platzieren.
+- [x] Über das Zahnrad ein Untermenü für Unterrichtszeiten, Pausen, Standardansicht und Schulferien öffnen.
+
+## 11. Standardansicht des Stundenplans festlegen
+
+- [x] In den Einstellungen die Tages- oder Wochenansicht als Standard auswählen können.
+- [x] Beim Öffnen des Stundenplans die gespeicherte Ansicht verwenden. Der direkte Wechsel zwischen beiden Ansichten bleibt möglich.
+
+## 12. Schulferien nach Bundesland anzeigen
+
+- [x] In den Stundenplaneinstellungen das Bundesland über ein Dropdown-Menü auswählen und die Auswahl speichern.
+- [x] Die Schulferien für das ausgewählte Bundesland und den angezeigten Zeitraum automatisch aus einer Onlinequelle laden.
+- [x] Ferien in der Tages- und Wochenansicht ein- und ausblenden können, ohne Unterrichtseinträge zu verändern.
+- [x] Falls die Quelle nicht erreichbar ist, einen Hinweis anzeigen und den Stundenplan weiterhin nutzbar halten.
+
+## 13. Kindgerechte Symbole für Unterrichtsstunden
+
+- [x] Für die Fächer leicht erkennbare, kindgerechte Bildsymbole anbieten, etwa einen Ball für Sport und einen Farbkasten für Kunst.
+- [x] Die Symbole in der Auswahl sowie in der Tages- und Wochenansicht gut erkennbar darstellen.
+
+## 14. Klassenlisten anlegen
+
+- [x] Eine Klasse benennen und die Namen der Schülerinnen und Schüler eintragen können.
+- [x] Die Klassenliste speichern, wieder öffnen und einzelne Namen ergänzen, ändern oder entfernen können.
+
+## 15. Glücksrad mit den Namen der Anwesenden füllen
+
+- [x] Auf der Glücksradseite eine Klasse auswählen und mit dem Button „Anwesende übernehmen“ die bisherigen Einträge durch die Namen aller heute als anwesend markierten Kinder dieser Klasse ersetzen.
+- [x] Das Rad sofort aktualisieren. Ist niemand als anwesend markiert, einen Hinweis anzeigen und die bisherigen Einträge behalten.
+
+## 16. Anwesenheit erfassen
+
+- [x] Eine eigene Seite „Anwesenheit“ im Hauptmenü anlegen.
+- [x] Klasse und Datum auswählen und die zugehörige Klassenliste anzeigen. Das heutige Datum vorauswählen.
+- [x] Für jedes Kind zwischen „Anwesend“, „Abwesend“ und „Noch nicht erfasst“ wählen können.
+- [x] Die Anwesenheit je Klasse und Datum speichern, wieder öffnen und korrigieren können.
+
+## 17. Uhrzeit im Dashboard kompakter anzeigen
+
+- [x] Die laufende Uhr oben rechts in der Kopfzeile des Dashboards platzieren.
+- [x] Die Schrift verkleinern und die separate Karte um die Uhr entfernen.
+
+## 18. Dashboard über ein Zahnrad konfigurieren
+
+- [x] Oben rechts neben der Uhr ein Zahnrad mit der zugänglichen Bezeichnung „Dashboard-Einstellungen“ anzeigen.
+- [x] Über das Zahnrad ein Menü öffnen, in dem sich die Anzeige des heutigen Stundenplans einstellen lässt.
+- [x] Die gewählte Einstellung speichern und beim nächsten Öffnen des Dashboards wiederherstellen.
+
+## 19. Heutigen Stundenplan auf dem Dashboard anzeigen
+
+- [x] In den Dashboard-Einstellungen zwischen „Ausgeblendet“, „Ganzer Tag“ und „Rund um die aktuelle Stunde“ wählen können.
+- [x] Unter „Ganzer Tag“ alle Stunden und Pausen des heutigen Tages in zeitlicher Reihenfolge anzeigen.
+- [x] Unter „Rund um die aktuelle Stunde“ die vorherige, aktuelle und nächste Stunde sowie die Pausen unmittelbar vor und nach der aktuellen Stunde anzeigen.
+- [x] Während einer Pause die laufende Pause und die Stunden direkt davor und danach anzeigen. Am Tagesanfang und Tagesende nur vorhandene Stunden desselben Tages berücksichtigen.
+- [x] Die laufende Stunde oder Pause hervorheben und die Anzeige bei Stunden-, Pausen- und Tageswechsel automatisch aktualisieren. Dabei die eingestellten Zeiten und einmaligen Änderungen berücksichtigen.
+
+## 20. Uhrzeiten ohne Sekunden anzeigen
+
+- [x] Uhrzeiten im Format HH:MM anzeigen, zum Beispiel 08:45. Timer und Stoppuhr behalten ihre Sekundenanzeige.
+
+## 21. Laufenden Timer auf dem Dashboard anzeigen
+
+- [x] Bei laufendem Timer die verbleibende Zeit oben rechts in der Kopfzeile des Dashboards direkt links neben der Uhr anzeigen und jede Sekunde aktualisieren.
+- [x] Beim Wechsel zwischen Timer und Dashboard denselben Countdown ohne Unterbrechung fortsetzen.
+- [x] Die Anzeige ausblenden, sobald der Timer pausiert, zurückgesetzt oder abgelaufen ist.
+
+## 22. Ruhebild auf dem Dashboard einblenden
+
+- [x] Auf dem Dashboard einen Button „Zu laut“ anbieten.
+- [x] Beim Anklicken ein großes, kindgerechtes Bild mit der Aufforderung „Bitte leise!“ über das Dashboard legen.
+- [x] Bei einem erneuten Klick auf das Bild die Einblendung schließen und das Dashboard wieder anzeigen. Ein laufender Timer läuft dabei weiter.
+
+## 23. Anwesenheit mit Checkboxen erfassen
+
+- [x] Die Dropdown-Menüs durch Checkboxen neben den Namen ersetzen.
+- [x] Für jedes Kind klar anzeigen, ob es anwesend, abwesend oder noch nicht erfasst ist. Einzelne Markierungen lassen sich korrigieren oder zurücknehmen.
+
+## 24. Anwesenheit für die restliche Klasse ergänzen
+
+- [x] Zwischen „Anwesende erfassen“ und „Abwesende erfassen“ wählen. Die Checkboxen markieren jeweils den gewählten Status.
+- [x] Im Modus „Anwesende erfassen“ mit „Rest abwesend“ alle noch nicht erfassten Kinder als abwesend markieren.
+- [x] Im Modus „Abwesende erfassen“ mit „Rest anwesend“ alle noch nicht erfassten Kinder als anwesend markieren.
+- [x] Bereits erfasste Angaben beibehalten und die Änderungen nur für die gewählte Klasse und das gewählte Datum speichern.
+
+## 25. Klassenstufe in der Klassenliste festlegen
+
+- [x] Beim Anlegen und Bearbeiten einer Klasse die Stufe 1, 2, 3 oder 4 auswählen und speichern können.
+- [x] Bei bestehenden Klassen die Stufe nachtragen können, ohne Namen oder Anwesenheiten zu verlieren.
+
+## 26. Aktuelle Klasse auf dem Dashboard auswählen
+
+- [x] Auf dem Dashboard die aktuelle Klasse aus den angelegten Klassen auswählen und wechseln können.
+- [x] Die gewählte Klasse mit ihrer Stufe anzeigen und die Auswahl beim Seitenwechsel beibehalten.
+
+## 27. Unterrichtsstunden mit Klassen verknüpfen
+
+- [x] Beim Bearbeiten einer Stunde eine Klasse aus den Klassenlisten zuordnen, wechseln oder die Zuordnung entfernen können.
+- [x] Den Klassennamen in Tagesansicht, Wochenansicht und Dashboard anzeigen.
+- [x] Für einmalige Änderungen eine abweichende Klasse auswählen können, ohne die wöchentliche Zuordnung zu ändern.
+
+## 28. Zahl des Tages an die aktuelle Klasse anpassen
+
+- [x] Die Klassenstufe der auf dem Dashboard gewählten Klasse automatisch für den Zahlenraum verwenden.
+- [x] Beim Klassenwechsel die passende Tageszahl anzeigen. Für dieselbe Stufe und denselben Tag bleibt die Zahl gleich.
+- [x] Wenn keine Klasse oder Stufe festgelegt ist, die bisherige manuelle Stufenwahl anbieten.
+
+## 29. Drei Fakten und fünf Rechenaufgaben zur Zahl des Tages
+
+- [x] Genau drei unterschiedliche, mathematisch korrekte und für die Klassenstufe verständliche Fakten zur Tageszahl anzeigen.
+- [x] Genau fünf unterschiedliche Rechenaufgaben mit Bezug zur Tageszahl erstellen. Rechenarten und Zahlenraum an die Klassenstufe anpassen.
+- [x] Fakten und Aufgaben bei einem Wechsel der Tageszahl oder Klassenstufe passend aktualisieren.
+
+## 30. Klasse im Stundenplan auswählen
+
+- [x] Klasse im Untermenü auswählen und die Auswahl mit dem Dashboard synchronisieren.
+- [x] Änderungen und Vertretungen für jede Klasse getrennt speichern.
+
+## 31. Auf fehlende Klassen oder Auswahl hinweisen
+
+- [x] Ohne Klassen zum Anlegen einer Klasse führen und bei fehlender Auswahl zum Auswählen auffordern.
+
+## 32. Klassenverwaltung bündeln
+
+- [x] Klassenlisten und Stundenplan als Untermenüs der Klassenverwaltung anbieten.
+
+## 33. Anwesenheit jeden Tag neu beginnen
+
+- [x] Für jede Klasse an einem neuen Tag alle Kinder zunächst als „Noch nicht erfasst“ anzeigen. Keine Markierungen vom Vortag übernehmen.
+- [x] Wenn die heutige Anwesenheitsliste über Mitternacht geöffnet bleibt, automatisch zum neuen Datum wechseln.
+- [x] Bereits erfasste Angaben beim erneuten Öffnen desselben Tages beibehalten. Frühere Tage weiterhin zur Ansicht und Korrektur verfügbar halten.
+
+## 34. Kommende Termine auf dem Dashboard anzeigen
+
+- [x] Auf dem Dashboard eine Karte „Nächste Termine“ mit Einträgen aus dem Kalender anzeigen.
+- [x] Termine ab heute nach Datum sortieren, den nächsten zuerst. Zu jedem Termin das Datum und den Eintrag anzeigen.
+- [x] Die Vorschau nach Kalenderänderungen und beim Tageswechsel aktualisieren.
+- [x] Wenn keine Termine anstehen, „Keine anstehenden Termine“ anzeigen.
+
+## 35. Zentrales Einstellungsmenü
+
+- [x] Über den Menüpunkt „Einstellungen“ in der Seitenleiste die allgemeinen Programmeinstellungen öffnen können.
+- [x] Dort unter „Darstellung“ das Farbschema für das gesamte Programm auswählen können.
+
+## 36. Vier auswählbare Farbschemata
+
+- [x] Vier dezente, gut unterscheidbare Farbschemata mit einer kleinen Farbvorschau anbieten.
+- [x] Die Auswahl sofort auf alle Module anwenden und für den nächsten Programmstart speichern.
+- [x] In allen vier Farbschemata auf gut lesbare Texte und eindeutig erkennbare Markierungen achten.
+
+## 37. Klassenverwaltung unter Einstellungen verschieben
+
+- [x] Die Klassenverwaltung unter „Einstellungen“ anbieten und den bisherigen eigenen Eintrag in der Seitenleiste entfernen.
+- [x] Klassenlisten und Stundenplan weiterhin als Untermenüs der Klassenverwaltung zugänglich machen.
+
+## 38. Grundschrift mit einstöckigem „a“ verwenden
+
+- [x] Eine gut lesbare Schrift im Stil der Grundschrift wählen. Das kleine „a“ soll aus einem Kreis mit einem Strich rechts bestehen und keinen oberen Bogen haben.
+- [x] Die Schrift in allen Modulen einschließlich Schaltflächen, Eingabefeldern und Glücksrad verwenden.
+- [x] An „Mama“, „Klasse“ und „Mathematik“ prüfen, dass das „a“ auch in fetter Schrift einstöckig bleibt.
+
+## 39. Infoseite mit GitHub-Link erstellen
+
+- [x] Eine Seite „Über den Lehrerhelfer“ über das Menü erreichbar machen.
+- [x] Den Zweck des Programms kurz beschreiben.
+- [x] Den direkten Link zum GitHub-Repository nach Bestätigung der Adresse eintragen.
+
+## 40. Releaseinformationen anzeigen
+
+- [x] Releaseanzeige mit Datum, Sortierung und Kategorien umsetzen und mit Testdaten ausprobieren.
+- [x] Auf der Infoseite die veröffentlichten Versionen mit Versionsnummer und Datum auflisten, die neueste zuerst.
+- [x] Neue Funktionen, Verbesserungen und Fehlerkorrekturen für die dokumentierten Stände verständlich zusammenfassen.
+
+## 41. Versionierung einführen
+
+- [x] Ein einheitliches Versionsschema festlegen und dokumentieren, wann die Versionsnummer erhöht wird.
+- [x] Die aktuelle Version zentral hinterlegen und auf der Infoseite anzeigen.
+- [x] Bei jeder Veröffentlichung prüfen, dass die angezeigte Version mit den neuesten Releaseinformationen übereinstimmt.
+
+## 42. Lehrerhelfer auf dem iPad mit lokaler Datenablage nutzen
+
+- [ ] Alle Module auf einem iPad im Hoch- und Querformat mit Touchbedienung prüfen.
+- [ ] Klassen, Anwesenheiten, Termine, Stundenpläne und Einstellungen möglichst im lokalen App-Speicher unabhängig von Safari ablegen.
+- [ ] Die Übernahme vorhandener Browserdaten über einen lokalen Export und Import mit fiktiven Daten prüfen.
+- [ ] Auf einem Testgerät prüfen, dass Daten nach Neustart, App-Update und Löschen der Safari-Websitedaten erhalten bleiben.
+
+## 43. Programm in GitHub verwalten und auf dem iPad bereitstellen
+
+- [x] Das Projekt unter [ansch38/teachershelper](https://github.com/ansch38/teachershelper) auf GitHub führen und auf der Infoseite verlinken.
+- [x] Den Quellcode auf GitHub verwalten. Keine Schülerdaten, Datenexporte oder Zugangsdaten ins Repository aufnehmen.
+- [x] Versionen über GitHub Releases bereitstellen.
+- [ ] Installation und Updates für das Zielgerät dokumentieren und von einer versionierten Fassung aus testen.
+- [x] Den schnellen Test über GitHub Pages und Safari von der Installation einer signierten iPad-App mit eigenem Speicher unterscheiden.
+- [x] Das bisherige Repository privat halten und die Web-App ohne alte Git-Historie bereitstellen.
+
+## 44. Aktuelle Unterrichtsstunde in der Kompaktansicht umranden
+
+- [x] Auf dem Dashboard unter „Rund um die aktuelle Stunde“ die laufende Unterrichtsstunde zusätzlich zur Markierung „Jetzt“ auf allen vier Seiten deutlich umranden.
+- [x] Den Rahmen beim Stundenwechsel automatisch aktualisieren und die abgeschlossene Stunde nicht mehr umranden.
+- [x] Prüfen, dass der Rahmen in allen vier Farbschemata gut erkennbar ist.
+
+## 45. Lehrerhelfer als Web-App lokal testen
+
+- [x] Manifest und App-Symbole für den Start über den Home-Bildschirm bereitstellen.
+- [x] Die Anwendung nach dem ersten Laden ohne Netzwerk öffnen und die gespeicherten Testdaten kontrollieren.
+- [x] Updates erkennen und einen sofortigen oder späteren Wechsel ermöglichen.
+- [x] Navigation bei schmalen Fenstern, im Hochformat und im Querformat prüfen.
+- [ ] Die Installation auf einem echten iPad testen. Für den Gerätetest die HTTPS-Adresse aus der Anleitung verwenden.

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#375d55">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Lehrerhelfer">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <title>Lehrerhelfer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h1>Lehrerhelfer</h1>
+
+        <button id="nav-toggle" aria-controls="navigation" aria-expanded="false">Menü</button>
+        <nav id="navigation">
+            <button data-page="dashboard">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+                Dashboard
+            </button>
+            <button data-page="calendar">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M7 14h2 M14 14h2 M7 17h2"/></svg>
+                Kalender
+            </button>
+            <button data-page="attendance">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 12l3 3 5-6"/></svg>
+                Anwesenheit
+            </button>
+            <button data-page="number">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3 6 21 M18 3l-3 18 M3 9h18 M2 15h18"/></svg>
+                Zahl des Tages
+            </button>
+            <button data-page="counter">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v14 M9 5v14 M14 5v14 M19 5v14 M2 18 22 6"/></svg>
+                Durchzählen
+            </button>
+            <button data-page="materials">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2z M2 11h20"/></svg>
+                Materialien
+            </button>
+            <button data-page="timer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M9 2h6 M12 2v4 M12 14l3-4 M18 8l2-2"/></svg>
+                Timer
+            </button>
+            <button data-page="wheel">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M2 12h20 M12 2v20 M5 5l14 14 M5 19 19 5"/></svg>
+                Glücksrad
+            </button>
+            <button data-page="settings">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+                Einstellungen
+            </button>
+            <button data-page="about">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 11h2v6m-2 0h4M12 7v1"/></svg>
+                Über den Lehrerhelfer
+            </button>
+        </nav>
+    </aside>
+
+    <main id="app"></main>
+    <aside id="update-notice" hidden>
+        <span>Eine neue Version ist verfügbar.</span>
+        <button id="install-update">Neu laden</button>
+        <button id="later-update">Später</button>
+    </aside>
+
+</div>
+
+<script src="storage.js"></script>
+
+<script src="pages/dashboard.js"></script>
+<script src="pages/materials.js"></script>
+<script src="pages/classes.js"></script>
+<script src="pages/holidays.js"></script>
+<script src="pages/wheel.js"></script>
+<script src="pages/number.js"></script>
+<script src="pages/calendar.js"></script>
+<script src="pages/timetable.js"></script>
+<script src="pages/timer.js"></script>
+
+<script src="pages/settings.js"></script>
+<script src="pages/about.js"></script>
+<script src="pwa.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

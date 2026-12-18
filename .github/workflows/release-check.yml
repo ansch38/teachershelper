@@ -1,0 +1,22 @@
+name: Versionsprüfung
+on:
+  push:
+    tags: ["v*"]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Git-Tag und Infoseite abgleichen
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: cat pages/about.js scripts/check-release.js | node
