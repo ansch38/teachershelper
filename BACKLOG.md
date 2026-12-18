@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**19.12.2026 · Punkt 47 · Branch `main`**
+**19.12.2026 · Punkte 46–49 · Branch `main`**
 
-- **Ergebnis** — Version 0.2.0 in `pages/about.js` und `service-worker.js` aktualisiert und [v0.2.0](https://github.com/ansch38/teachershelper/releases/tag/v0.2.0) veröffentlicht. `BACKLOG.md` aktualisiert.
-- **Prüfung** — Lokale Prüfung und beide GitHub-Prüfungen bestanden. Release-Link erreichbar, ZIP nach Download bytegleich. Das entpackte ZIP öffnet das Dashboard in Chrome mit leerem Profil.
-- **Offen** — Punkte 46, 48 und 49 sowie die Geräteprüfungen. Keine offenen Versionsfragen.
-- **Nächster Schritt** — Punkt 46 umsetzen und den Klassenhinweis bei ausgeblendetem Stundenplan prüfen.
+- **Ergebnis** — Dashboard, lokale JSON-Sicherung und Speicherhinweise für 0.3.0 umgesetzt. Betroffen sind `backup.js`, `index.html`, `app.js`, `styles.css`, `service-worker.js`, die Seiten Dashboard, Klassen, Stundenplan, Einstellungen und Info sowie `README.md` und `BACKLOG.md`.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem Fenster und fiktiven Daten. Klassenauswahl, Klassenanlage, Hinweise, Dateiinhalt, Import, Abbruch, ungültige Daten, Rücknahme bei simuliertem Schreibfehler und erneutes Öffnen geprüft.
+- **Offen** — Veröffentlichung 0.3.0 und Geräteprüfungen einschließlich Dateiauswahl auf dem iPad. Anwesenheiten und persönliche Einstellungen bleiben außerhalb der Sicherung.
+- **Nächster Schritt** — Tag prüfen, Release veröffentlichen und ZIP kontrollieren.
 
 ## 1. Durchzählfunktion
 
@@ -280,9 +280,9 @@
 
 ## 46. Fehlende Klasse auf dem Dashboard anzeigen
 
-- [ ] Wenn noch keine Klasse angelegt ist, direkt bei der Klassenauswahl „Noch keine Klasse angelegt“ anzeigen, auch bei ausgeblendetem Stundenplan.
-- [ ] Über „Klasse anlegen“ direkt zur Klassenverwaltung führen.
-- [ ] Wenn Klassen vorhanden sind, aber keine ausgewählt ist, zur Auswahl auffordern. Nach der Auswahl den Hinweis ausblenden.
+- [x] Wenn noch keine Klasse angelegt ist, direkt bei der Klassenauswahl „Noch keine Klasse angelegt“ anzeigen, auch bei ausgeblendetem Stundenplan.
+- [x] Über „Klasse anlegen“ direkt zur Klassenverwaltung führen.
+- [x] Wenn Klassen vorhanden sind, aber keine ausgewählt ist, zur Auswahl auffordern. Nach der Auswahl den Hinweis ausblenden.
 
 ## 47. Ersten Release im neuen GitHub-Repository veröffentlichen
 
@@ -290,18 +290,20 @@
 - [x] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
 - [x] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
 
+- [ ] Folgeversion 0.3.0 veröffentlichen und den ZIP-Download prüfen.
+
 ## 48. Daten auf dem Gerät sichern und später wiederherstellen
 
-- [ ] In den Einstellungen „Sicherung erstellen“ und „Sicherung laden“ anbieten. Die Datei lokal speichern und über die Dateiauswahl wieder öffnen können.
-- [ ] Klassenlisten mit Stufen, Namen und Zuordnungen, alle Kalendertermine sowie Stundenpläne einschließlich Unterrichtszeiten, Pausen und einmaliger Änderungen sichern.
-- [ ] Die Datei vor dem Import prüfen und vor dem Überschreiben vorhandener Daten eine Bestätigung einholen. Bei Abbruch oder einer ungültigen Datei die bisherigen Daten unverändert lassen.
+- [x] In den Einstellungen „Sicherung erstellen“ und „Sicherung laden“ anbieten. Die Datei lokal speichern und über die Dateiauswahl wieder öffnen können.
+- [x] Klassenlisten mit Stufen, Namen und Zuordnungen, alle Kalendertermine sowie Stundenpläne einschließlich Unterrichtszeiten, Pausen und einmaliger Änderungen sichern.
+- [x] Die Datei vor dem Import prüfen und vor dem Überschreiben vorhandener Daten eine Bestätigung einholen. Bei Abbruch oder einer ungültigen Datei die bisherigen Daten unverändert lassen.
 - [ ] Mit fiktiven Daten auf dem iPad prüfen, dass sich die Sicherung aus „Auf meinem iPad“ in einer leeren Installation laden lässt und alle Zuordnungen nach dem Neustart stimmen.
 
 ## 49. Vor dem Verlust lokal gespeicherter Daten warnen
 
-- [ ] Beim Öffnen der App einen gut sichtbaren Hinweis zur lokalen Speicherung anzeigen.
-- [ ] Den Hinweis nach jeder erfolgreich gespeicherten Änderung an Klassendaten oder Stundenplänen erneut anzeigen.
-- [ ] Erklären, dass beim Löschen der Websitedaten die lokalen Einträge verloren gehen können und anschließend aus einer Sicherungsdatei neu geladen werden müssen. Auf die Sicherungsfunktion aus Punkt 48 verweisen.
+- [x] Beim Öffnen der App einen gut sichtbaren Hinweis zur lokalen Speicherung anzeigen.
+- [x] Den Hinweis nach jeder erfolgreich gespeicherten Änderung an Klassendaten oder Stundenplänen erneut anzeigen.
+- [x] Erklären, dass beim Löschen der Websitedaten die lokalen Einträge verloren gehen können und anschließend aus einer Sicherungsdatei neu geladen werden müssen. Auf die Sicherungsfunktion aus Punkt 48 verweisen.
 
 **Vorgeschlagener Hinweis**
 

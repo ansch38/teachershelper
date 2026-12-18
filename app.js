@@ -89,3 +89,4 @@ try {
     applyTheme("coast");
 }
 showPage("dashboard");
+showStorageNotice();

@@ -135,6 +135,7 @@ function initRoster(page) {
 
     function update(next, active) {
         if (!store("school.classes", next)) return false;
+        showStorageNotice();
         classes = next;
         populate(active);
         return true;
@@ -301,6 +302,7 @@ function initRoster(page) {
             const grade = Number(event.target.value) || null;
             const next = classes.map(item => item === group ? {...item, grade} : item);
             if (store("school.classes", next)) {
+                showStorageNotice();
                 classes = next;
                 picker.selectedOptions[0].textContent = classLabel(selected());
             }

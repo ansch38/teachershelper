@@ -1,8 +1,8 @@
 // Bei Änderungen an App-Dateien die Cache-Version erhöhen.
 const cachePrefix = "lehrerhelfer:" + self.registration.scope + ":";
-const cacheName = cachePrefix + "0.2.0";
+const cacheName = cachePrefix + "0.3.0";
 const files = [
-    "index.html", "styles.css", "manifest.webmanifest", "storage.js", "app.js", "pwa.js",
+    "index.html", "styles.css", "manifest.webmanifest", "storage.js", "backup.js", "app.js", "pwa.js",
     "pages/dashboard.js", "pages/materials.js", "pages/classes.js", "pages/holidays.js",
     "pages/wheel.js", "pages/number.js", "pages/calendar.js", "pages/timetable.js",
     "pages/timer.js", "pages/settings.js", "pages/about.js",

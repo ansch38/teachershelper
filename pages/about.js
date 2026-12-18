@@ -2,6 +2,15 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.3.0",
+        date: "2026-12-19",
+        features: [
+            "Unter Einstellungen kannst du Klassen, Kalender und Stundenpläne als Datei sichern und wiederherstellen.",
+            "Beim Öffnen und nach Änderungen an Klassen oder Stundenplänen erinnert dich die App an die Datensicherung."
+        ],
+        improvements: ["Auf dem Dashboard kannst du direkt die erste Klasse anlegen."]
+    },
+    {
         version: "0.2.0",
         date: "2026-12-19",
         features: ["Der Lehrerhelfer lässt sich als Web-App zum Home-Bildschirm hinzufügen und nach der Einrichtung offline öffnen."],

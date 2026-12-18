@@ -216,6 +216,7 @@ function initTimetable() {
             return false;
         }
         dialog.close();
+        showStorageNotice();
         return true;
     }
 

@@ -23,6 +23,17 @@ function renderSettings() {
                 <button data-section="timetable">Stundenplan</button>
             </div>
         </section>
+        <section class="card planner" aria-labelledby="backup-title">
+            <h3 id="backup-title" tabindex="-1">Datensicherung</h3>
+            <p>Die Datei enthält Klassenlisten mit Namen, Termine und Stundenpläne mit Pausen und Ausnahmen. Anwesenheiten und persönliche Einstellungen bleiben im Browser.</p>
+            <p>Die Datei ist unverschlüsselt. Bewahre sie geschützt auf. Auf dem iPad kannst du sie in „Dateien“ unter „Auf meinem iPad“ sichern.</p>
+            <div class="tools">
+                <button id="backup-save">Sicherung erstellen</button>
+                <button id="backup-load">Sicherung laden</button>
+                <input type="file" id="backup-file" accept=".json,application/json" hidden>
+            </div>
+            <p id="backup-status" role="status"></p>
+        </section>
         <section class="card planner offline-settings">
             <h3>Web-App und Offlinebetrieb</h3>
             <p id="offline-state" role="status"></p>
@@ -50,6 +61,7 @@ function renderSettings() {
 }
 
 function initSettings() {
+    initBackup();
     initOfflineSettings();
     const panel = document.querySelector(".appearance");
     panel.onchange = event => {

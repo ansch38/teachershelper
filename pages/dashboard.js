@@ -15,8 +15,11 @@ function renderDashboard() {
             </div>
         </header>
         <label class="planner current-group">Aktuelle Klasse
-            <select id="current-class"><option value="">Keine Klasse ausgewählt</option></select>
+            <select id="current-class"><option value="">Bitte eine Klasse auswählen</option></select>
         </label>
+        <div class="planner" id="create-class-link" hidden>
+            <button type="button">Klasse anlegen</button>
+        </div>
         <dialog id="quiet-screen" aria-label="Bitte leise!">
             <button type="button" aria-label="Ruhebild schließen">
                 <svg viewBox="0 0 480 300" role="img" aria-label="Ein kleiner Fuchs schläft unter dem Mond">
@@ -149,6 +152,16 @@ function initDashboard() {
     const status = document.getElementById("day-status");
     const refreshPlan = initDashboardPlan(status);
     initCurrentClass(status, () => refreshPlan(new Date()));
+    const picker = document.getElementById("current-class");
+    if (picker.disabled) {
+        picker.options[0].textContent = "Noch keine Klasse angelegt";
+        const link = document.getElementById("create-class-link");
+        link.hidden = false;
+        link.querySelector("button").onclick = () => {
+            showPage("classes");
+            document.querySelector("#new-class input").focus();
+        };
+    }
     let today;
     let entry;
 
