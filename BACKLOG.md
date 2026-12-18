@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**19.12.2026 · Punkte 39, 43 und 45 · Branch `main`**
+**19.12.2026 · Punkte 46–49 · Branch `main`**
 
-- **Ergebnis** — Eigenständiger Projektstand ohne Übernahme alter Commits. `pages/about.js` verweist auf das neue Repository und führt Version 0.1.0 als Archivstand. Cache-Version in `service-worker.js` erhöht. `README.md` und `.nojekyll` bereiten GitHub Pages vor. `BACKLOG.md` aktualisiert.
-- **Prüfung** — Unter /teachershelper/ wurden alle zwölf Module, die Updatefunktion, ein abgelehntes unvollständiges Update und der Offline-Neustart mit fiktiven Daten in Chrome geprüft. Ein Gerätetest steht aus.
-- **Offen** — iPad-Installation, Datenübernahme und Lesbarkeit am Beamer prüfen.
-- **Nächster Schritt** — Den aktuellen Stand mit einer Testklasse auf einem iPad prüfen.
+- **Ergebnis** — In `BACKLOG.md` die Punkte 46–48 um den Hinweis auf möglichen Datenverlust beim Löschen von Websitedaten ergänzt (Punkt 49). Keine Programmänderung.
+- **Prüfung** — `storage.js` speichert Einträge in `localStorage`. Der Hinweis unterscheidet Websitedaten vom Cache für Programmdateien.
+- **Offen** — Die Punkte 46–49 sowie die Praxisprüfungen auf iPad und Beamer stehen aus.
+- **Nächster Schritt** — Den Hinweis mit der Sicherungsfunktion aus Punkt 48 verbinden und beim Öffnen sowie nach dem Speichern testen.
 
 ## 1. Durchzählfunktion
 
@@ -259,7 +259,7 @@
 
 - [x] Das Projekt unter [ansch38/teachershelper](https://github.com/ansch38/teachershelper) auf GitHub führen und auf der Infoseite verlinken.
 - [x] Den Quellcode auf GitHub verwalten. Keine Schülerdaten, Datenexporte oder Zugangsdaten ins Repository aufnehmen.
-- [x] Versionen über GitHub Releases bereitstellen.
+- [x] Version 0.1.0 im bisherigen Repository über GitHub Releases bereitstellen. Für das neue Repository gilt Punkt 47.
 - [ ] Installation und Updates für das Zielgerät dokumentieren und von einer versionierten Fassung aus testen.
 - [x] Den schnellen Test über GitHub Pages und Safari von der Installation einer signierten iPad-App mit eigenem Speicher unterscheiden.
 - [x] Das bisherige Repository privat halten und die Web-App ohne alte Git-Historie bereitstellen.
@@ -277,3 +277,32 @@
 - [x] Updates erkennen und einen sofortigen oder späteren Wechsel ermöglichen.
 - [x] Navigation bei schmalen Fenstern, im Hochformat und im Querformat prüfen.
 - [ ] Die Installation auf einem echten iPad testen. Für den Gerätetest die HTTPS-Adresse aus der Anleitung verwenden.
+
+## 46. Fehlende Klasse auf dem Dashboard anzeigen
+
+- [ ] Wenn noch keine Klasse angelegt ist, direkt bei der Klassenauswahl „Noch keine Klasse angelegt“ anzeigen, auch bei ausgeblendetem Stundenplan.
+- [ ] Über „Klasse anlegen“ direkt zur Klassenverwaltung führen.
+- [ ] Wenn Klassen vorhanden sind, aber keine ausgewählt ist, zur Auswahl auffordern. Nach der Auswahl den Hinweis ausblenden.
+
+## 47. Ersten Release im neuen GitHub-Repository veröffentlichen
+
+- [ ] Versionsnummer, Datum und Änderungen auf der Infoseite für den ersten Release in `ansch38/teachershelper` festlegen.
+- [ ] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
+- [ ] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
+
+## 48. Daten auf dem Gerät sichern und später wiederherstellen
+
+- [ ] In den Einstellungen „Sicherung erstellen“ und „Sicherung laden“ anbieten. Die Datei lokal speichern und über die Dateiauswahl wieder öffnen können.
+- [ ] Klassenlisten mit Stufen, Namen und Zuordnungen, alle Kalendertermine sowie Stundenpläne einschließlich Unterrichtszeiten, Pausen und einmaliger Änderungen sichern.
+- [ ] Die Datei vor dem Import prüfen und vor dem Überschreiben vorhandener Daten eine Bestätigung einholen. Bei Abbruch oder einer ungültigen Datei die bisherigen Daten unverändert lassen.
+- [ ] Mit fiktiven Daten auf dem iPad prüfen, dass sich die Sicherung aus „Auf meinem iPad“ in einer leeren Installation laden lässt und alle Zuordnungen nach dem Neustart stimmen.
+
+## 49. Vor dem Verlust lokal gespeicherter Daten warnen
+
+- [ ] Beim Öffnen der App einen gut sichtbaren Hinweis zur lokalen Speicherung anzeigen.
+- [ ] Den Hinweis nach jeder erfolgreich gespeicherten Änderung an Klassendaten oder Stundenplänen erneut anzeigen.
+- [ ] Erklären, dass beim Löschen der Websitedaten die lokalen Einträge verloren gehen können und anschließend aus einer Sicherungsdatei neu geladen werden müssen. Auf die Sicherungsfunktion aus Punkt 48 verweisen.
+
+**Vorgeschlagener Hinweis**
+
+> Deine Einträge sind in diesem Browser gespeichert. Wenn du die Websitedaten löschst, können sie verloren gehen. Erstelle vorher eine Sicherung. Danach kannst du deine Daten unter „Einstellungen → Sicherung laden“ wiederherstellen.
