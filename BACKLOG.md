@@ -4,10 +4,10 @@
 
 **19.12.2026 · Punkte 46–49 · Branch `main`**
 
-- **Ergebnis** — Dashboard, lokale JSON-Sicherung und Speicherhinweise für 0.3.0 umgesetzt. Betroffen sind `backup.js`, `index.html`, `app.js`, `styles.css`, `service-worker.js`, die Seiten Dashboard, Klassen, Stundenplan, Einstellungen und Info sowie `README.md` und `BACKLOG.md`.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem Fenster und fiktiven Daten. Klassenauswahl, Klassenanlage, Hinweise, Dateiinhalt, Import, Abbruch, ungültige Daten, Rücknahme bei simuliertem Schreibfehler und erneutes Öffnen geprüft.
-- **Offen** — Veröffentlichung 0.3.0 und Geräteprüfungen einschließlich Dateiauswahl auf dem iPad. Anwesenheiten und persönliche Einstellungen bleiben außerhalb der Sicherung.
-- **Nächster Schritt** — Tag prüfen, Release veröffentlichen und ZIP kontrollieren.
+- **Ergebnis** — Dashboard, lokale JSON-Sicherung und Speicherhinweise als [0.3.0](https://github.com/ansch38/teachershelper/releases/tag/v0.3.0) veröffentlicht. Betroffen sind `backup.js`, `index.html`, `app.js`, `styles.css`, `service-worker.js`, die Seiten Dashboard, Klassen, Stundenplan, Einstellungen und Info sowie `README.md` und `BACKLOG.md`.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem Fenster und fiktiven Daten. Klassenauswahl, Klassenanlage, Hinweise, Dateiinhalt, Import, Abbruch, ungültige Daten, Rücknahme bei simuliertem Schreibfehler und erneutes Öffnen geprüft. JSON-Download in Chrome, beide GitHub-Prüfungen, Release-Link, bytegleicher ZIP-Download, Start des entpackten Archivs und Versionsstand auf GitHub Pages geprüft.
+- **Offen** — Geräteprüfungen einschließlich Dateiauswahl auf dem iPad. Anwesenheiten und persönliche Einstellungen bleiben außerhalb der Sicherung.
+- **Nächster Schritt** — Punkt 48 auf einem iPad mit fiktiven Daten und leerer Testinstallation prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -290,7 +290,7 @@
 - [x] Den passenden Git-Tag erstellen, die Versionsprüfung abwarten und den Release mit deutschen Hinweisen und einem startfähigen ZIP-Archiv veröffentlichen.
 - [x] Release-Link, ZIP-Download und Programmstart aus dem entpackten Archiv prüfen.
 
-- [ ] Folgeversion 0.3.0 veröffentlichen und den ZIP-Download prüfen.
+- [x] Folgeversion 0.3.0 veröffentlichen und den ZIP-Download prüfen.
 
 ## 48. Daten auf dem Gerät sichern und später wiederherstellen
 
