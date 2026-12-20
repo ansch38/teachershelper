@@ -81,18 +81,18 @@ function renderDashboard() {
                 <span id="season"></span>
                 <small>✎ Bearbeiten</small>
             </button>
-            <section class="card" id="today-plan" hidden>
-                <h3>Stundenplan heute</h3>
-                <small></small>
-                <ol></ol>
+            <section class="card upcoming">
+                <h3>Nächste Termine</h3>
+                <div id="upcoming-events"></div>
             </section>
             <section class="card" id="today-materials">
                 <h3>Materialien</h3>
                 <div class="selected-materials"></div>
             </section>
-            <section class="card upcoming">
-                <h3>Nächste Termine</h3>
-                <div id="upcoming-events"></div>
+            <section class="card" id="today-plan" hidden>
+                <h3>Stundenplan heute</h3>
+                <small></small>
+                <ol></ol>
             </section>
         </div>
         <p id="day-status" role="status"></p>

@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**20.12.2026 · Punkte 56–58 · Branch `main`**
+**20.12.2026 · Punkte 57 und 59 · Branch `main`**
 
-- **Ergebnis** — Materialanzeige und 40/40/20-Aufteilung in `pages/dashboard.js`, `pages/materials.js` und `styles.css` umgesetzt. [Version 0.5.0](https://github.com/ansch38/teachershelper/releases/tag/v0.5.0) in `pages/about.js` und `service-worker.js` aktualisiert, veröffentlicht und `BACKLOG.md` aktualisiert.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Alle vier Klassenstufen, drei Planmodi, Materialauswahl, Entfernen, Leeren, lange Termine und Spaltenbreiten geprüft. Beide GitHub-Prüfungen bestanden, öffentliches ZIP bytegleich und startfähig. Geänderte Programmdateien auf GitHub Pages mit dem Tag verglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57. Bei ausgeblendetem Plan steht links die Wetterkarte. Bis 700 Pixel stehen die Karten untereinander.
-- **Nächster Schritt** — Auf dem iPad lange Termine und Materialnamen im Hoch- und Querformat prüfen.
+- **Ergebnis** — Kalender links (20 %), Materialien mittig (40 %) und Stundenplan rechts (40 %) in `pages/dashboard.js` und `styles.css`. Bei ausgeblendetem Plan steht rechts die Wetterkarte. Version 0.5.1 in `pages/about.js` und `service-worker.js` vorbereitet.
+- **Prüfung** — Chrome bei 500, 768, 1024 und 1366 Pixeln mit allen drei Stundenplanmodi und vier Klassenstufen geprüft.
+- **Offen** — Geräteprüfungen für 8, 48 und 57 sowie Veröffentlichung.
+- **Nächster Schritt** — Darstellung und Release prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -345,13 +345,18 @@
 - [x] Beim Zurückkehren zum Dashboard Ergänzungen und entfernte Materialien berücksichtigen. Nach dem Leeren keine bisherigen Materialien mehr anzeigen.
 - [x] Wie in Punkt 51 in Stufe 4 nur Wörter und sonst Wörter mit Bildern zeigen.
 
-## 57. Stundenplan, Materialien und Kalender auf drei Spalten verteilen
+## 57. Kalender, Materialien und Stundenplan auf drei Spalten verteilen
 
-- [x] Für den Stundenplan links und die Materialliste in der Mitte jeweils 2/5 (40 %) der verfügbaren Spaltenbreite vorsehen.
-- [x] Die Kalenderkarte „Nächste Termine“ kompakt im verbleibenden Fünftel (20 %) ganz rechts anzeigen.
+- [x] Für den Stundenplan rechts und die Materialliste in der Mitte jeweils 2/5 (40 %) der verfügbaren Spaltenbreite vorsehen.
+- [x] Die Kalenderkarte „Nächste Termine“ kompakt im verbleibenden Fünftel (20 %) ganz links anzeigen.
 - [ ] Auf dem iPad prüfen, dass lange Termine und Materialnamen innerhalb ihrer Spalten lesbar bleiben und sich die drei Bereiche nicht überlagern.
 
 ## 58. Version 0.5.0 veröffentlichen
 
 - [x] Release mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
 - [x] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
+
+## 59. Korrekturversion 0.5.1
+
+- [x] Spaltenfolge und Breiten in allen drei Stundenplanmodi prüfen.
+- [ ] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.

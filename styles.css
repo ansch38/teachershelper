@@ -386,7 +386,7 @@ main {
 
 .day-panel {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 2fr));
     gap: 12px;
     align-items: start;
     margin-top: 16px;
@@ -397,6 +397,7 @@ main {
     padding: clamp(10px, 1.2vw, 18px);
     overflow-wrap: anywhere;
 }
+.day-panel:has(#today-plan[hidden]) .weather-card { order: 1; }
 .day-panel:has(#today-plan:not([hidden])) .weather-card {
     grid-column: 1 / -1;
     display: flex;

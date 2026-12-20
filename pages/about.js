@@ -2,6 +2,11 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.5.1",
+        date: "2026-12-20",
+        fixes: ["Auf dem Dashboard stehen die nächsten Termine links, die Materialien in der Mitte und der Stundenplan rechts."]
+    },
+    {
         version: "0.5.0",
         date: "2026-12-20",
         features: ["Die ausgewählten Materialien erscheinen auch auf dem Dashboard. In Stufe 4 siehst du nur die Wörter, sonst auch die Bilder."],
