@@ -26,24 +26,27 @@ const materialGroups = {
 };
 
 let selectedMaterials = [];
-let showMaterialPictures = true;
+function loadSelectedMaterials() {
+    const saved = loadData("selectedMaterials", []);
+    if (!Array.isArray(saved)) throw new Error();
+    const available = Object.values(materialGroups).flat();
+    return saved.filter(item => available.includes(item));
+}
 
-function materialLabel(material) {
-    return (showMaterialPictures ? schoolPicture(material) : "") + material;
+function materialLabel(material, pictures) {
+    return (pictures ? schoolPicture(material) : "") + material;
 }
 
 function renderMaterials() {
-    const available = Object.values(materialGroups).flat();
+    let pictures;
     try {
-        const saved = loadData("selectedMaterials", []);
-        if (!Array.isArray(saved)) throw new Error();
-        selectedMaterials = saved.filter(item => available.includes(item));
-        showMaterialPictures = schoolClass(loadData("school.current", ""))?.grade !== 4;
+        selectedMaterials = loadSelectedMaterials();
+        pictures = schoolClass(loadData("school.current", ""))?.grade !== 4;
     } catch {
         return '<p role="alert">Materialien oder Klasse konnten nicht geladen werden.</p>';
     }
     let html = `
-        <div class="materials-page">
+        <div class="materials-page" data-pictures="${pictures}">
 
             <section class="material-selection" id="selectionPanel">
                 <div class="panel-header">
@@ -64,7 +67,7 @@ function renderMaterials() {
                         type="checkbox"
                         data-material="${material}"
                         onchange="toggleMaterial('${material}', this.checked)">
-                    ${materialLabel(material)}
+                    ${materialLabel(material, pictures)}
                 </label>
             `;
         });
@@ -124,14 +127,18 @@ function updateMaterialList() {
 
     if (!list) return;
 
-    if (selectedMaterials.length === 0) {
+    displayMaterials(list, selectedMaterials, list.closest(".materials-page").dataset.pictures === "true");
+}
+
+function displayMaterials(list, materials, pictures) {
+    if (materials.length === 0) {
         list.innerHTML = `<p class="empty-list">Noch nichts ausgewählt.</p>`;
         return;
     }
 
-    list.innerHTML = selectedMaterials.map(material => `
+    list.innerHTML = materials.map(material => `
         <div class="selected-material">
-            ${materialLabel(material)}
+            ${materialLabel(material, pictures)}
         </div>
     `).join("");
 }

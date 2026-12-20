@@ -74,11 +74,6 @@ function renderDashboard() {
             </dialog>
         </div>
         <div class="day-panel">
-            <section class="card" id="today-plan" hidden>
-                <h3>Stundenplan heute</h3>
-                <small></small>
-                <ol></ol>
-            </section>
             <button type="button" class="card weather-card" aria-haspopup="dialog">
                 <span>Wetter & Kalender</span>
                 <strong id="weather"></strong>
@@ -86,11 +81,20 @@ function renderDashboard() {
                 <span id="season"></span>
                 <small>✎ Bearbeiten</small>
             </button>
+            <section class="card" id="today-plan" hidden>
+                <h3>Stundenplan heute</h3>
+                <small></small>
+                <ol></ol>
+            </section>
+            <section class="card" id="today-materials">
+                <h3>Materialien</h3>
+                <div class="selected-materials"></div>
+            </section>
+            <section class="card upcoming">
+                <h3>Nächste Termine</h3>
+                <div id="upcoming-events"></div>
+            </section>
         </div>
-        <section class="card upcoming">
-            <h3>Nächste Termine</h3>
-            <div id="upcoming-events"></div>
-        </section>
         <p id="day-status" role="status"></p>
         <dialog id="day-editor" aria-labelledby="day-heading">
             <form>
@@ -172,8 +176,20 @@ function initDashboard() {
     const fields = form.elements;
     const status = document.getElementById("day-status");
     const refreshPlan = initDashboardPlan(status);
-    initCurrentClass(status, () => refreshPlan(new Date()));
     const picker = document.getElementById("current-class");
+    function refreshMaterials() {
+        const list = document.querySelector("#today-materials .selected-materials");
+        try {
+            displayMaterials(list, loadSelectedMaterials(), schoolClass(picker.value)?.grade !== 4);
+        } catch {
+            list.textContent = "Materialien konnten nicht geladen werden.";
+        }
+    }
+    initCurrentClass(status, () => {
+        refreshPlan(new Date());
+        refreshMaterials();
+    });
+    refreshMaterials();
     if (picker.disabled) {
         picker.options[0].textContent = "Noch keine Klasse angelegt";
         const link = document.getElementById("create-class-link");
@@ -384,7 +400,9 @@ function updateUpcomingEvents(today) {
                 const row = document.createElement("p");
                 const date = document.createElement("time");
                 date.dateTime = day;
-                date.textContent = dayLabel(day);
+                date.textContent = new Date(day + "T12:00:00").toLocaleDateString("de-DE", {
+                    weekday: "short", day: "2-digit", month: "2-digit", year: "2-digit"
+                });
                 row.append(date, event);
                 panel.append(row);
             }

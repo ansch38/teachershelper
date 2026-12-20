@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**20.12.2026 · Punkte 42, 43 und 45 · Branch `main`**
+**20.12.2026 · Punkte 56–58 · Branch `main`**
 
-- **Ergebnis** — In `BACKLOG.md` die Punkte 42 und 43 als obsolet markiert und Punkt 45 abgeschlossen.
-- **Prüfung** — Der Nutzer hat die Web-App erfolgreich auf einem iPad installiert. Die Checkliste enthält noch zwei offene Kriterien.
-- **Offen** — Lesbarkeit am Beamer (8) und Wiederherstellung auf dem iPad (48).
-- **Nächster Schritt** — Auf dem iPad eine Sicherung mit fiktiven Daten in eine leere Testinstallation laden und die Zuordnungen nach dem Neustart prüfen.
+- **Ergebnis** — Materialanzeige und 40/40/20-Aufteilung in `pages/dashboard.js`, `pages/materials.js` und `styles.css` umgesetzt. Version 0.5.0 in `pages/about.js` und `service-worker.js` vorbereitet und `BACKLOG.md` aktualisiert.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Alle vier Klassenstufen, drei Planmodi, Materialauswahl, Entfernen, Leeren, lange Termine und Spaltenbreiten geprüft.
+- **Offen** — Veröffentlichung und Geräteprüfungen für 8, 48 und 57. Bei ausgeblendetem Plan steht links die Wetterkarte. Bis 700 Pixel stehen die Karten untereinander.
+- **Nächster Schritt** — GitHub-Prüfung abwarten und das Release veröffentlichen.
 
 ## 1. Durchzählfunktion
 
@@ -338,3 +338,20 @@
 
 - [x] Version mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
 - [x] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
+
+## 56. Ausgewählte Materialien auf dem Dashboard anzeigen
+
+- [x] Bei gefüllter Materialliste alle ausgewählten Materialien auf dem Dashboard anzeigen.
+- [x] Beim Zurückkehren zum Dashboard Ergänzungen und entfernte Materialien berücksichtigen. Nach dem Leeren keine bisherigen Materialien mehr anzeigen.
+- [x] Wie in Punkt 51 in Stufe 4 nur Wörter und sonst Wörter mit Bildern zeigen.
+
+## 57. Stundenplan, Materialien und Kalender auf drei Spalten verteilen
+
+- [x] Für den Stundenplan links und die Materialliste in der Mitte jeweils 2/5 (40 %) der verfügbaren Spaltenbreite vorsehen.
+- [x] Die Kalenderkarte „Nächste Termine“ kompakt im verbleibenden Fünftel (20 %) ganz rechts anzeigen.
+- [ ] Auf dem iPad prüfen, dass lange Termine und Materialnamen innerhalb ihrer Spalten lesbar bleiben und sich die drei Bereiche nicht überlagern.
+
+## 58. Version 0.5.0 veröffentlichen
+
+- [ ] Release mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
+- [ ] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.

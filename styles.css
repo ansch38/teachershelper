@@ -386,8 +386,46 @@ main {
 
 .day-panel {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 20px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin-top: 16px;
+}
+.day-panel > .card {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(10px, 1.2vw, 18px);
+    overflow-wrap: anywhere;
+}
+.day-panel:has(#today-plan:not([hidden])) .weather-card {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+}
+.day-panel .weather-card strong { font-size: 22px; }
+#today-plan, #today-materials { container-type: inline-size; }
+#today-materials .selected-materials {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+    margin-top: 12px;
+    gap: 8px;
+}
+#today-materials .selected-material {
+    font-size: clamp(16px, 5cqw, 21px);
+    padding: 10px 6px;
+    hyphens: auto;
+}
+#today-materials svg { width: min(72px, 32cqw); }
+#today-materials .empty-list { margin: 0; grid-column: 1 / -1; }
+.day-panel .upcoming { font-size: 15px; hyphens: auto; }
+.upcoming h3 { font-size: 17px; }
+@container (max-width: 350px) {
+    .day-panel #today-plan li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 700px) {
+    .day-panel { grid-template-columns: minmax(0, 1fr); }
 }
 
 .weather-card {
@@ -751,7 +789,7 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
     box-shadow: inset 0 0 0 3px var(--pine);
 }
 #today-plan strong { color: var(--pine); }
-.day-panel:has(#today-plan:not([hidden])) .weather-card { align-self: start; }
+
 @media (max-width: 700px) {
     #today-plan li { grid-template-columns: 1fr; gap: 4px; }
 }
@@ -883,14 +921,11 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
 }
 #upcoming-events { margin-top: 14px; max-height: 18rem; overflow: auto; }
 #upcoming-events p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    padding: 12px 0;
+    padding: 8px 0;
     overflow-wrap: anywhere;
     border-top: 1px solid var(--mist);
 }
-#upcoming-events time { flex: 0 1 270px; color: var(--pine); font-weight: bold; }
+#upcoming-events time { display: block; margin-bottom: 3px; color: var(--pine); font-weight: bold; }
 
 .sidebar [data-page="about"] { text-align: left; }
 .sidebar [data-page="about"] svg { flex-shrink: 0; }
