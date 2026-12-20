@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**20.12.2026 · Punkte 50–55 · Branch `main`**
+**20.12.2026 · Punkte 42, 43 und 45 · Branch `main`**
 
-- **Ergebnis** — iPad-Anleitung in `README.md`, eigene Bilder in `illustrations.js`, Änderungen an Materialien, Zahl des Tages, Einstellungen, Dashboard und Info unter `pages/` sowie an `styles.css`, `index.html` und `service-worker.js`. [Version 0.4.0](https://github.com/ansch38/teachershelper/releases/tag/v0.4.0) veröffentlicht.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem und breitem Fenster, fiktiven Klassen, Stufenwechsel, Bildschirmen, Farbauswahl und Neustart. Rechenaufgaben auf Anzahl, Eindeutigkeit, Zahlenraum und ganzzahlige Ergebnisse geprüft. Beide GitHub-Prüfungen bestanden, ZIP bytegleich und startfähig. Version, Bilder und Service Worker auf GitHub Pages geprüft.
-- **Offen** — Praxisprüfungen auf iPad und Beamer. Ohne Klassenstufe erscheinen Wort und Bild.
-- **Nächster Schritt** — Die Installation nach README und die Wiederherstellung aus Punkt 48 auf einem iPad prüfen.
+- **Ergebnis** — In `BACKLOG.md` die Punkte 42 und 43 als obsolet markiert und Punkt 45 abgeschlossen.
+- **Prüfung** — Der Nutzer hat die Web-App erfolgreich auf einem iPad installiert. Die Checkliste enthält noch zwei offene Kriterien.
+- **Offen** — Lesbarkeit am Beamer (8) und Wiederherstellung auf dem iPad (48).
+- **Nächster Schritt** — Auf dem iPad eine Sicherung mit fiktiven Daten in eine leere Testinstallation laden und die Zuordnungen nach dem Neustart prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -248,19 +248,19 @@
 - [x] Die aktuelle Version zentral hinterlegen und auf der Infoseite anzeigen.
 - [x] Bei jeder Veröffentlichung prüfen, dass die angezeigte Version mit den neuesten Releaseinformationen übereinstimmt.
 
-## 42. Lehrerhelfer auf dem iPad mit lokaler Datenablage nutzen
+## 42. Lehrerhelfer auf dem iPad mit lokaler Datenablage nutzen (obsolet)
 
-- [ ] Alle Module auf einem iPad im Hoch- und Querformat mit Touchbedienung prüfen.
-- [ ] Klassen, Anwesenheiten, Termine, Stundenpläne und Einstellungen möglichst im lokalen App-Speicher unabhängig von Safari ablegen.
-- [ ] Die Übernahme vorhandener Browserdaten über einen lokalen Export und Import mit fiktiven Daten prüfen.
-- [ ] Auf einem Testgerät prüfen, dass Daten nach Neustart, App-Update und Löschen der Safari-Websitedaten erhalten bleiben.
+- Alle Module auf einem iPad im Hoch- und Querformat mit Touchbedienung prüfen.
+- Klassen, Anwesenheiten, Termine, Stundenpläne und Einstellungen möglichst im lokalen App-Speicher unabhängig von Safari ablegen.
+- Die Übernahme vorhandener Browserdaten über einen lokalen Export und Import mit fiktiven Daten prüfen.
+- Auf einem Testgerät prüfen, dass Daten nach Neustart, App-Update und Löschen der Safari-Websitedaten erhalten bleiben.
 
-## 43. Programm in GitHub verwalten und auf dem iPad bereitstellen
+## 43. Programm in GitHub verwalten und auf dem iPad bereitstellen (obsolet)
 
 - [x] Das Projekt unter [ansch38/teachershelper](https://github.com/ansch38/teachershelper) auf GitHub führen und auf der Infoseite verlinken.
 - [x] Den Quellcode auf GitHub verwalten. Keine Schülerdaten, Datenexporte oder Zugangsdaten ins Repository aufnehmen.
 - [x] Version 0.1.0 im bisherigen Repository über GitHub Releases bereitstellen. Für das neue Repository gilt Punkt 47.
-- [ ] Installation und Updates für das Zielgerät dokumentieren und von einer versionierten Fassung aus testen.
+- Entfällt – Installation und Updates für das Zielgerät dokumentieren und von einer versionierten Fassung aus testen.
 - [x] Den schnellen Test über GitHub Pages und Safari von der Installation einer signierten iPad-App mit eigenem Speicher unterscheiden.
 - [x] Das bisherige Repository privat halten und die Web-App ohne alte Git-Historie bereitstellen.
 
@@ -276,7 +276,7 @@
 - [x] Die Anwendung nach dem ersten Laden ohne Netzwerk öffnen und die gespeicherten Testdaten kontrollieren.
 - [x] Updates erkennen und einen sofortigen oder späteren Wechsel ermöglichen.
 - [x] Navigation bei schmalen Fenstern, im Hochformat und im Querformat prüfen.
-- [ ] Die Installation auf einem echten iPad testen. Für den Gerätetest die HTTPS-Adresse aus der Anleitung verwenden.
+- [x] Die Web-App erfolgreich auf einem echten iPad installiert (am 20.12.2026 vom Nutzer bestätigt).
 
 ## 46. Fehlende Klasse auf dem Dashboard anzeigen
 
