@@ -386,27 +386,25 @@ main {
 
 .day-panel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 2fr));
+    grid-template-columns: repeat(2, minmax(0, 2fr)) minmax(0, 1fr);
     gap: 12px;
     align-items: start;
     margin-top: 16px;
 }
-.day-panel > .card {
+.day-agenda { display: grid; min-width: 0; gap: 12px; }
+.day-panel .card {
     min-width: 0;
     margin: 0;
     padding: clamp(10px, 1.2vw, 18px);
     overflow-wrap: anywhere;
 }
-.day-panel:has(#today-plan[hidden]) .weather-card { order: 1; }
-.day-panel:has(#today-plan:not([hidden])) .weather-card {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    font-size: 17px;
+.day-panel .weather-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    hyphens: auto;
 }
-.day-panel .weather-card strong { font-size: 22px; }
+.day-panel .weather-card strong { font-size: clamp(17px, 1.8vw, 22px); }
 #today-plan, #today-materials { container-type: inline-size; }
 #today-materials .selected-materials {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));

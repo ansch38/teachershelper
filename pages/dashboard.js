@@ -74,31 +74,33 @@ function renderDashboard() {
             </dialog>
         </div>
         <div class="day-panel">
+            <div class="day-agenda">
+                <section class="card upcoming">
+                    <h3>Nächste Termine</h3>
+                    <div id="upcoming-events"></div>
+                </section>
+                <section class="card" id="today-plan" hidden>
+                    <h3>Stundenplan heute</h3>
+                    <small></small>
+                    <ol></ol>
+                </section>
+            </div>
+            <section class="card" id="today-materials">
+                <h3>Materialien</h3>
+                <div class="selected-materials"></div>
+            </section>
             <button type="button" class="card weather-card" aria-haspopup="dialog">
-                <span>Wetter & Kalender</span>
+                <span>Datum &amp; Wetter</span>
                 <strong id="weather"></strong>
                 <span id="calendar"></span>
                 <span id="season"></span>
                 <small>✎ Bearbeiten</small>
             </button>
-            <section class="card upcoming">
-                <h3>Nächste Termine</h3>
-                <div id="upcoming-events"></div>
-            </section>
-            <section class="card" id="today-materials">
-                <h3>Materialien</h3>
-                <div class="selected-materials"></div>
-            </section>
-            <section class="card" id="today-plan" hidden>
-                <h3>Stundenplan heute</h3>
-                <small></small>
-                <ol></ol>
-            </section>
         </div>
         <p id="day-status" role="status"></p>
         <dialog id="day-editor" aria-labelledby="day-heading">
             <form>
-                <h2 id="day-heading">Wetter & Kalender</h2>
+                <h2 id="day-heading">Datum &amp; Wetter</h2>
                 <fieldset>
                     <legend>Wie ist das Wetter?</legend>
                     ${weatherOptions.map((option, i) => `

@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**20.12.2026 · Punkte 57 und 59 · Branch `main`**
+**20.12.2026 · Punkte 57 und 60 · Branch `main`**
 
-- **Ergebnis** — Kalender links (20 %), Materialien mittig (40 %) und Stundenplan rechts (40 %) in `pages/dashboard.js` und `styles.css`. Bei ausgeblendetem Plan steht rechts die Wetterkarte. Version 0.5.1 in `pages/about.js` und `service-worker.js` aktualisiert und veröffentlicht.
-- **Prüfung** — Chrome bei 500, 768, 1024 und 1366 Pixeln mit allen drei Stundenplanmodi und vier Klassenstufen geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57.
-- **Nächster Schritt** — Darstellung auf einem iPad prüfen.
+- **Ergebnis** — In `pages/dashboard.js` und `styles.css` die Termine über dem Stundenplan links (40 %), Materialien mittig (40 %) sowie Datum und Wetter rechts (20 %) angeordnet. Version 0.5.2 in `pages/about.js` und `service-worker.js` vorbereitet.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Spaltenbreiten, Reihenfolge, alle Planmodi, Klassenwechsel und Öffnen der Wetterkarte geprüft.
+- **Offen** — Geräteprüfungen für 8, 48 und 57 sowie Veröffentlichung.
+- **Nächster Schritt** — Versionsprüfung auf GitHub abwarten und Release prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -345,10 +345,11 @@
 - [x] Beim Zurückkehren zum Dashboard Ergänzungen und entfernte Materialien berücksichtigen. Nach dem Leeren keine bisherigen Materialien mehr anzeigen.
 - [x] Wie in Punkt 51 in Stufe 4 nur Wörter und sonst Wörter mit Bildern zeigen.
 
-## 57. Kalender, Materialien und Stundenplan auf drei Spalten verteilen
+## 57. Dashboard auf drei Spalten verteilen
 
-- [x] Für den Stundenplan rechts und die Materialliste in der Mitte jeweils 2/5 (40 %) der verfügbaren Spaltenbreite vorsehen.
-- [x] Die Kalenderkarte „Nächste Termine“ kompakt im verbleibenden Fünftel (20 %) ganz links anzeigen.
+- [x] Links die nächsten Termine und darunter den einblendbaren Stundenplan auf 40 % der Breite anzeigen.
+- [x] In der Mitte 40 % für die Materialien vorsehen.
+- [x] Rechts Datum und Wetter auf 20 % der Breite anzeigen, auch bei ausgeblendetem Stundenplan.
 - [ ] Auf dem iPad prüfen, dass lange Termine und Materialnamen innerhalb ihrer Spalten lesbar bleiben und sich die drei Bereiche nicht überlagern.
 
 ## 58. Version 0.5.0 veröffentlichen
@@ -360,3 +361,7 @@
 
 - [x] Spaltenfolge und Breiten in allen drei Stundenplanmodi prüfen.
 - [x] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
+
+## 60. Dashboard-Anpassung als Version 0.5.2 veröffentlichen
+
+- [ ] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
