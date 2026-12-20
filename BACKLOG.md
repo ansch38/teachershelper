@@ -4,10 +4,10 @@
 
 **20.12.2026 · Punkte 57 und 59 · Branch `main`**
 
-- **Ergebnis** — Kalender links (20 %), Materialien mittig (40 %) und Stundenplan rechts (40 %) in `pages/dashboard.js` und `styles.css`. Bei ausgeblendetem Plan steht rechts die Wetterkarte. Version 0.5.1 in `pages/about.js` und `service-worker.js` vorbereitet.
-- **Prüfung** — Chrome bei 500, 768, 1024 und 1366 Pixeln mit allen drei Stundenplanmodi und vier Klassenstufen geprüft.
-- **Offen** — Geräteprüfungen für 8, 48 und 57 sowie Veröffentlichung.
-- **Nächster Schritt** — Darstellung und Release prüfen.
+- **Ergebnis** — Kalender links (20 %), Materialien mittig (40 %) und Stundenplan rechts (40 %) in `pages/dashboard.js` und `styles.css`. Bei ausgeblendetem Plan steht rechts die Wetterkarte. Version 0.5.1 in `pages/about.js` und `service-worker.js` aktualisiert und veröffentlicht.
+- **Prüfung** — Chrome bei 500, 768, 1024 und 1366 Pixeln mit allen drei Stundenplanmodi und vier Klassenstufen geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57.
+- **Nächster Schritt** — Darstellung auf einem iPad prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -359,4 +359,4 @@
 ## 59. Korrekturversion 0.5.1
 
 - [x] Spaltenfolge und Breiten in allen drei Stundenplanmodi prüfen.
-- [ ] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
+- [x] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
