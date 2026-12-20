@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**19.12.2026 · Punkte 46–49 · Branch `main`**
+**20.12.2026 · Punkte 50–55 · Branch `main`**
 
-- **Ergebnis** — Dashboard, lokale JSON-Sicherung und Speicherhinweise als [0.3.0](https://github.com/ansch38/teachershelper/releases/tag/v0.3.0) veröffentlicht. Betroffen sind `backup.js`, `index.html`, `app.js`, `styles.css`, `service-worker.js`, die Seiten Dashboard, Klassen, Stundenplan, Einstellungen und Info sowie `README.md` und `BACKLOG.md`.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem Fenster und fiktiven Daten. Klassenauswahl, Klassenanlage, Hinweise, Dateiinhalt, Import, Abbruch, ungültige Daten, Rücknahme bei simuliertem Schreibfehler und erneutes Öffnen geprüft. JSON-Download in Chrome, beide GitHub-Prüfungen, Release-Link, bytegleicher ZIP-Download, Start des entpackten Archivs und Versionsstand auf GitHub Pages geprüft.
-- **Offen** — Geräteprüfungen einschließlich Dateiauswahl auf dem iPad. Anwesenheiten und persönliche Einstellungen bleiben außerhalb der Sicherung.
-- **Nächster Schritt** — Punkt 48 auf einem iPad mit fiktiven Daten und leerer Testinstallation prüfen.
+- **Ergebnis** — iPad-Anleitung in `README.md`, eigene Bilder in `illustrations.js`, Änderungen an Materialien, Zahl des Tages, Einstellungen, Dashboard und Info unter `pages/` sowie an `styles.css`, `index.html` und `service-worker.js`. Version 0.4.0 vorbereitet.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem und breitem Fenster, fiktiven Klassen, Stufenwechsel, Bildschirmen, Farbauswahl und Neustart. Rechenaufgaben auf Anzahl, Eindeutigkeit, Zahlenraum und ganzzahlige Ergebnisse geprüft.
+- **Offen** — Veröffentlichung und ausstehende Praxisprüfungen auf iPad und Beamer. Ohne Klassenstufe erscheinen Wort und Bild.
+- **Nächster Schritt** — Versionsprüfung auf GitHub abwarten, Release veröffentlichen und ZIP kontrollieren.
 
 ## 1. Durchzählfunktion
 
@@ -308,3 +308,33 @@
 **Vorgeschlagener Hinweis**
 
 > Deine Einträge sind in diesem Browser gespeichert. Wenn du die Websitedaten löschst, können sie verloren gehen. Erstelle vorher eine Sicherung. Danach kannst du deine Daten unter „Einstellungen → Sicherung laden“ wiederherstellen.
+
+## 50. iPad-Anleitung
+
+- [x] Direkt unter dem Website-Link in der README die Installation auf dem Home-Bildschirm beschreiben.
+- [x] Bedienung und Entwicklung getrennt darstellen.
+
+## 51. Materialliste
+
+- [x] In den Stufen 1 bis 3 und ohne feste Stufe alle 16 Materialien mit eigenen lokalen Bildern und Wörtern anzeigen.
+- [x] In Stufe 4 in beiden Listen nur Wörter zeigen und die Auswahl beim Klassenwechsel erhalten.
+- [x] Die Materialauswahl mit einem dezenten, beschrifteten Pfeil ein- und ausblenden.
+
+## 52. Kräftige Farben
+
+- [x] Ozeanblau, Himbeere, Limette und Sonnengelb zusätzlich zu den bisherigen vier Farbschemata anbieten und die Wahl speichern.
+
+## 53. Zahl des Tages erweitern
+
+- [x] Die fünf Aufgaben aus Punkt 29 durch je fünf Aufgaben für Plus, Minus, Mal und Geteilt ersetzen.
+- [x] Drei Fakten erhalten und Aufgaben im Zahlenraum der Stufe ohne Divisionsrest erzeugen.
+
+## 54. Dashboard-Bilder
+
+- [x] Neben „Zu laut“ die Schaltflächen „Pause“, „Frühstück“ und „Schulschluss“ anbieten.
+- [x] Jedes Bild durch erneutes Tippen schließen.
+
+## 55. Version 0.4.0
+
+- [ ] Version mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
+- [ ] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.

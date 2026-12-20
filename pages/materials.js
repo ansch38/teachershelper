@@ -1,23 +1,23 @@
 const materialGroups = {
-    "✂ Basteln": [
+    "Basteln": [
         "Schere",
         "Kleber",
         "Tonpapier",
         "Laminierfolien"
     ],
-    "📖 Deutsch": [
+    "Deutsch": [
         "Arbeitsblätter",
         "Lesebuch",
         "Silbenkarten",
         "Bildkarten"
     ],
-    "➕ Mathematik": [
+    "Mathematik": [
         "Würfel",
         "Lineal",
         "Rechenrahmen",
         "Zwanzigerfeld"
     ],
-    "🎨 Kunst": [
+    "Kunst": [
         "Filzstifte",
         "Wasserfarben",
         "Pinsel",
@@ -25,9 +25,23 @@ const materialGroups = {
     ]
 };
 
-let selectedMaterials = loadData("selectedMaterials", []);
+let selectedMaterials = [];
+let showMaterialPictures = true;
+
+function materialLabel(material) {
+    return (showMaterialPictures ? schoolPicture(material) : "") + material;
+}
 
 function renderMaterials() {
+    const available = Object.values(materialGroups).flat();
+    try {
+        const saved = loadData("selectedMaterials", []);
+        if (!Array.isArray(saved)) throw new Error();
+        selectedMaterials = saved.filter(item => available.includes(item));
+        showMaterialPictures = schoolClass(loadData("school.current", ""))?.grade !== 4;
+    } catch {
+        return '<p role="alert">Materialien oder Klasse konnten nicht geladen werden.</p>';
+    }
     let html = `
         <div class="materials-page">
 
@@ -50,7 +64,7 @@ function renderMaterials() {
                         type="checkbox"
                         data-material="${material}"
                         onchange="toggleMaterial('${material}', this.checked)">
-                    ${material}
+                    ${materialLabel(material)}
                 </label>
             `;
         });
@@ -63,14 +77,16 @@ function renderMaterials() {
 
             <button
                 id="toggleButton"
-                class="panel-toggle"
+                class="panel-toggle" aria-controls="selectionPanel"
+                aria-expanded="true" aria-label="Materialauswahl ausblenden"
                 onclick="toggleSelectionPanel()">
-                ◀
+                ‹
             </button>
 
             <section class="selected-area">
                 <h2>Ausgewählte Materialien</h2>
 
+                <p role="alert"></p>
                 <div id="materialList" class="selected-materials"></div>
 
                 <button class="clear-button" onclick="clearMaterials()">
@@ -85,15 +101,21 @@ function renderMaterials() {
 }
 
 function toggleMaterial(material, checked) {
-    if (checked) {
-        if (!selectedMaterials.includes(material)) {
-            selectedMaterials.push(material);
-        }
-    } else {
-        selectedMaterials = selectedMaterials.filter(item => item !== material);
-    }
+    const next = selectedMaterials.filter(item => item !== material);
+    if (checked) next.push(material);
+    saveMaterials(next);
+}
 
-    saveData("selectedMaterials", selectedMaterials);
+function saveMaterials(next) {
+    const status = document.querySelector(".selected-area [role=alert]");
+    try {
+        saveData("selectedMaterials", next);
+        selectedMaterials = next;
+        status.textContent = "";
+    } catch {
+        status.textContent = "Die Auswahl konnte nicht gespeichert werden.";
+    }
+    restoreMaterialCheckboxes();
     updateMaterialList();
 }
 
@@ -109,7 +131,7 @@ function updateMaterialList() {
 
     list.innerHTML = selectedMaterials.map(material => `
         <div class="selected-material">
-            📦 ${material}
+            ${materialLabel(material)}
         </div>
     `).join("");
 }
@@ -127,19 +149,12 @@ function toggleSelectionPanel() {
     const panel = document.getElementById("selectionPanel");
     const button = document.getElementById("toggleButton");
 
-    panel.classList.toggle("collapsed");
-
-    if (panel.classList.contains("collapsed")) {
-        button.innerHTML = "▶";
-    } else {
-        button.innerHTML = "◀";
-    }
-
+    panel.hidden = !panel.hidden;
+    button.textContent = panel.hidden ? "›" : "‹";
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+    button.setAttribute("aria-label", panel.hidden ? "Materialauswahl einblenden" : "Materialauswahl ausblenden");
 }
 
 function clearMaterials() {
-    selectedMaterials = [];
-    saveData("selectedMaterials", selectedMaterials);
-    updateMaterialList();
-    restoreMaterialCheckboxes();
+    saveMaterials([]);
 }

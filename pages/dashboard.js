@@ -6,7 +6,11 @@ function renderDashboard() {
     return `
         <header class="dashboard-heading">
             <h2>Dashboard</h2>
-            <button id="quiet-button" aria-haspopup="dialog">Zu laut</button>
+            <div class="class-signals">
+                <button id="quiet-button" aria-haspopup="dialog">Zu laut</button>
+                ${["Pause", "Frühstück", "Schulschluss"].map(label =>
+                    `<button data-signal="${label}" aria-haspopup="dialog">${label}</button>`).join("")}
+            </div>
             <div class="dashboard-time">
             <span id="dashboard-timer" role="timer" aria-label="Restzeit" hidden></span>
             <time id="clock"></time>
@@ -20,6 +24,13 @@ function renderDashboard() {
         <div class="planner" id="create-class-link" hidden>
             <button type="button">Klasse anlegen</button>
         </div>
+        <dialog id="signal-screen" aria-labelledby="signal-title">
+            <button type="button" aria-label="Bild schließen">
+                <span></span>
+                <strong id="signal-title"></strong>
+                <small>Zum Schließen tippen</small>
+            </button>
+        </dialog>
         <dialog id="quiet-screen" aria-label="Bitte leise!">
             <button type="button" aria-label="Ruhebild schließen">
                 <svg viewBox="0 0 480 300" role="img" aria-label="Ein kleiner Fuchs schläft unter dem Mond">
@@ -142,6 +153,16 @@ function daysInMonth(year, month) {
 
 function initDashboard() {
     const clock = document.getElementById("clock");
+    const signal = document.getElementById("signal-screen");
+    for (const button of document.querySelectorAll("[data-signal]")) {
+        button.onclick = () => {
+            const label = button.dataset.signal;
+            signal.querySelector("span").innerHTML = schoolPicture(label);
+            signal.querySelector("strong").textContent = label;
+            signal.showModal();
+        };
+    }
+    signal.querySelector("button").onclick = () => signal.close();
     const quiet = document.getElementById("quiet-screen");
     document.getElementById("quiet-button").onclick = () => quiet.showModal();
     quiet.querySelector("button").onclick = () => quiet.close();

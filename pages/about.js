@@ -2,6 +2,16 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.4.0",
+        date: "2026-12-20",
+        features: [
+            "Für Pause, Frühstück und Schulschluss gibt es auf dem Dashboard eigene Bilder.",
+            "Die Zahl des Tages bietet fünf Aufgaben pro Grundrechenart.",
+            "Vier neue Farbschemata bringen kräftigere Farben in die App."
+        ],
+        improvements: ["Die Materialliste zeigt in Stufe 4 nur Wörter und sonst zusätzlich Bilder. Die Auswahl lässt sich dezenter ausblenden."]
+    },
+    {
         version: "0.3.0",
         date: "2026-12-19",
         features: [

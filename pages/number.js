@@ -10,7 +10,8 @@ function renderNumber() {
             <p></p><output></output><small></small>
             <div class="number-practice">
                 <section><h3>Drei Fakten</h3><ul></ul></section>
-                <section><h3>Fünf Rechenaufgaben</h3><ol></ol></section>
+                ${["Plus", "Minus", "Mal", "Geteilt"].map(title =>
+                    `<section><h3>${title}</h3><ol></ol></section>`).join("")}
             </div>
             <p role="alert"></p>
         </section>`;
@@ -54,13 +55,14 @@ function initNumber() {
         buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === grade));
         panel.querySelector("p").textContent = group ? classLabel(group) + " · " + dayLabel(day) : dayLabel(day);
         const {facts, tasks} = numberPractice(saved.value, grade);
-        for (const [selector, items] of [["ul", facts], ["ol", tasks]]) {
-            panel.querySelector(selector).replaceChildren(...items.map(text => {
+        const lists = panel.querySelectorAll(".number-practice ul, .number-practice ol");
+        [facts, ...tasks].forEach((items, i) => {
+            lists[i].replaceChildren(...items.map(text => {
                 const li = document.createElement("li");
                 li.textContent = text;
                 return li;
             }));
-        }
+        });
         panel.querySelector("output").value = saved.value.toLocaleString("de-DE");
         panel.querySelector("small").textContent = "Zahlenraum 1 bis " + limit.toLocaleString("de-DE");
     }
@@ -102,22 +104,19 @@ function numberPractice(value, grade) {
     const up = value <= limit / 2;
     const steps = [[1, 2, 3, 4, 5], [5, 10, 7, 12, 20],
         [25, 100, 48, 150, 200], [1250, 10000, 375, 25000, 100000]][grade];
-    const [a, b, c, d, e] = steps;
-    const result = step => format(value + (up ? step : -step));
-    const op = up ? "+" : "−";
-    const inverse = up ? "−" : "+";
+    const pairs = steps.map(step => up ? [value, step] : [value - step, step]);
+    // Vielfache nahe der Tageszahl ermöglichen auch bei Primzahlen Divisionen ohne Rest.
+    const factors = grade === 0 ? [2, 3, 4, 5, 10] : [2, 3, 5, 7, 9];
+    const products = factors.map(factor => {
+        const quotient = Math.max(1, Math.min(Math.round(value / factor), Math.floor(limit / factor)));
+        return [quotient, factor];
+    });
+    const task = (a, sign, b) => format(a) + " " + sign + " " + format(b) + " = ___";
     const tasks = [
-        `${number} ${op} ${format(a)} = ___`,
-        up ? `${result(b)} − ${number} = ___` : `${number} − ${result(b)} = ___`,
-        `${number} ${op} ___ = ${result(c)}`,
-        `${result(d)} ${inverse} ___ = ${number}`,
-        `___ ${op} ${format(e)} = ${result(e)}`
+        pairs.map(([a, b]) => up ? task(a, "+", b) : format(a) + " + ___ = " + number),
+        pairs.map(([a, b]) => task(a + b, "−", up ? a : b)),
+        products.map(([a, b]) => task(a, "·", b)),
+        products.map(([a, b]) => task(a * b, ":", b))
     ];
-    if (grade >= 2) {
-        const factor = grade === 2 ? 2 : 5;
-        tasks[4] = value <= limit / factor
-            ? `${number} · ${factor} = ___`
-            : `${number} : ${factor} = ___ Rest ___`;
-    }
     return { facts, tasks };
 }

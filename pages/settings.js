@@ -2,7 +2,11 @@ const themes = [
     ["coast", "Küste", "#375d55", "#dce7ec", "#f8f6f0", "#e6eef1"],
     ["forest", "Wald", "#365534", "#d4e5cf", "#f5f8ee", "#e4efdf"],
     ["lavender", "Lavendel", "#564378", "#e2d9ef", "#faf7ff", "#eee8fa"],
-    ["clay", "Terrakotta", "#793e30", "#f2d8ca", "#fff8f1", "#fae8dc"]
+    ["clay", "Terrakotta", "#793e30", "#f2d8ca", "#fff8f1", "#fae8dc"],
+    ["ocean", "Ozeanblau", "#123aab", "#8ddcff", "#f0faff", "#caecff"],
+    ["berry", "Himbeere", "#940054", "#ffa0cd", "#fff4fb", "#ffdaef"],
+    ["lime", "Limette", "#195628", "#b4ee56", "#f9fff0", "#def9ad"],
+    ["sun", "Sonnengelb", "#803000", "#ffce35", "#fffaf0", "#ffe99f"]
 ];
 
 function applyTheme(id) {
