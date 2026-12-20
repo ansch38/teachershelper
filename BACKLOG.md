@@ -4,10 +4,10 @@
 
 **20.12.2026 · Punkte 56–58 · Branch `main`**
 
-- **Ergebnis** — Materialanzeige und 40/40/20-Aufteilung in `pages/dashboard.js`, `pages/materials.js` und `styles.css` umgesetzt. Version 0.5.0 in `pages/about.js` und `service-worker.js` vorbereitet und `BACKLOG.md` aktualisiert.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Alle vier Klassenstufen, drei Planmodi, Materialauswahl, Entfernen, Leeren, lange Termine und Spaltenbreiten geprüft.
-- **Offen** — Veröffentlichung und Geräteprüfungen für 8, 48 und 57. Bei ausgeblendetem Plan steht links die Wetterkarte. Bis 700 Pixel stehen die Karten untereinander.
-- **Nächster Schritt** — GitHub-Prüfung abwarten und das Release veröffentlichen.
+- **Ergebnis** — Materialanzeige und 40/40/20-Aufteilung in `pages/dashboard.js`, `pages/materials.js` und `styles.css` umgesetzt. [Version 0.5.0](https://github.com/ansch38/teachershelper/releases/tag/v0.5.0) in `pages/about.js` und `service-worker.js` aktualisiert, veröffentlicht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Alle vier Klassenstufen, drei Planmodi, Materialauswahl, Entfernen, Leeren, lange Termine und Spaltenbreiten geprüft. Beide GitHub-Prüfungen bestanden, öffentliches ZIP bytegleich und startfähig. Geänderte Programmdateien auf GitHub Pages mit dem Tag verglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57. Bei ausgeblendetem Plan steht links die Wetterkarte. Bis 700 Pixel stehen die Karten untereinander.
+- **Nächster Schritt** — Auf dem iPad lange Termine und Materialnamen im Hoch- und Querformat prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -353,5 +353,5 @@
 
 ## 58. Version 0.5.0 veröffentlichen
 
-- [ ] Release mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
-- [ ] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
+- [x] Release mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
+- [x] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
