@@ -4,10 +4,10 @@
 
 **20.12.2026 · Punkte 50–55 · Branch `main`**
 
-- **Ergebnis** — iPad-Anleitung in `README.md`, eigene Bilder in `illustrations.js`, Änderungen an Materialien, Zahl des Tages, Einstellungen, Dashboard und Info unter `pages/` sowie an `styles.css`, `index.html` und `service-worker.js`. Version 0.4.0 vorbereitet.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem und breitem Fenster, fiktiven Klassen, Stufenwechsel, Bildschirmen, Farbauswahl und Neustart. Rechenaufgaben auf Anzahl, Eindeutigkeit, Zahlenraum und ganzzahlige Ergebnisse geprüft.
-- **Offen** — Veröffentlichung und ausstehende Praxisprüfungen auf iPad und Beamer. Ohne Klassenstufe erscheinen Wort und Bild.
-- **Nächster Schritt** — Versionsprüfung auf GitHub abwarten, Release veröffentlichen und ZIP kontrollieren.
+- **Ergebnis** — iPad-Anleitung in `README.md`, eigene Bilder in `illustrations.js`, Änderungen an Materialien, Zahl des Tages, Einstellungen, Dashboard und Info unter `pages/` sowie an `styles.css`, `index.html` und `service-worker.js`. [Version 0.4.0](https://github.com/ansch38/teachershelper/releases/tag/v0.4.0) veröffentlicht.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit separatem Profil, schmalem und breitem Fenster, fiktiven Klassen, Stufenwechsel, Bildschirmen, Farbauswahl und Neustart. Rechenaufgaben auf Anzahl, Eindeutigkeit, Zahlenraum und ganzzahlige Ergebnisse geprüft. Beide GitHub-Prüfungen bestanden, ZIP bytegleich und startfähig. Version, Bilder und Service Worker auf GitHub Pages geprüft.
+- **Offen** — Praxisprüfungen auf iPad und Beamer. Ohne Klassenstufe erscheinen Wort und Bild.
+- **Nächster Schritt** — Die Installation nach README und die Wiederherstellung aus Punkt 48 auf einem iPad prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -336,5 +336,5 @@
 
 ## 55. Version 0.4.0
 
-- [ ] Version mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
-- [ ] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
+- [x] Version mit deutschen Hinweisen und ZIP auf GitHub veröffentlichen.
+- [x] Versionsprüfungen, Download, Start und Bereitstellung auf GitHub Pages kontrollieren.
