@@ -4,10 +4,10 @@
 
 **20.12.2026 · Punkte 57 und 60 · Branch `main`**
 
-- **Ergebnis** — In `pages/dashboard.js` und `styles.css` die Termine über dem Stundenplan links (40 %), Materialien mittig (40 %) sowie Datum und Wetter rechts (20 %) angeordnet. Version 0.5.2 in `pages/about.js` und `service-worker.js` vorbereitet.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Spaltenbreiten, Reihenfolge, alle Planmodi, Klassenwechsel und Öffnen der Wetterkarte geprüft.
-- **Offen** — Geräteprüfungen für 8, 48 und 57 sowie Veröffentlichung.
-- **Nächster Schritt** — Versionsprüfung auf GitHub abwarten und Release prüfen.
+- **Ergebnis** — In `pages/dashboard.js` und `styles.css` die Termine über dem Stundenplan links (40 %), Materialien mittig (40 %) sowie Datum und Wetter rechts (20 %) angeordnet. Version 0.5.2 in `pages/about.js` und `service-worker.js` aktualisiert und veröffentlicht.
+- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Spaltenbreiten, Reihenfolge, alle Planmodi, Klassenwechsel und Öffnen der Wetterkarte geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57.
+- **Nächster Schritt** — Darstellung auf einem iPad prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -364,4 +364,4 @@
 
 ## 60. Dashboard-Anpassung als Version 0.5.2 veröffentlichen
 
-- [ ] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
+- [x] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
