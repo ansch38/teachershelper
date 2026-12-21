@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**20.12.2026 · Punkte 57 und 60 · Branch `main`**
+**21.12.2026 · Punkte 21 und 61–64 · Branch `main`**
 
-- **Ergebnis** — In `pages/dashboard.js` und `styles.css` die Termine über dem Stundenplan links (40 %), Materialien mittig (40 %) sowie Datum und Wetter rechts (20 %) angeordnet. Version 0.5.2 in `pages/about.js` und `service-worker.js` aktualisiert und veröffentlicht.
-- **Prüfung** — Lokale Versionsprüfung und Chrome mit fiktiven Daten bei 500, 768, 1024 und 1366 Pixeln. Spaltenbreiten, Reihenfolge, alle Planmodi, Klassenwechsel und Öffnen der Wetterkarte geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57.
-- **Nächster Schritt** — Darstellung auf einem iPad prüfen.
+- **Ergebnis** — Timer und Stoppuhr auf dem Dashboard einzeln und gemeinsam bedienbar. Pausierte und gestoppte Zeiten bleiben sichtbar. Änderungen in `pages/dashboard.js`, `pages/timer.js`, `styles.css`, `pages/about.js`, `service-worker.js` und `BACKLOG.md`.
+- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Parallelbetrieb, Seitenwechsel, Pause, Stopp, Fortsetzen, Abbruch und Timerablauf bei geöffneten Dialogen geprüft.
+- **Offen** — Geräteprüfungen für 8, 48 und 57. Veröffentlichung von 0.6.0 vorbereitet.
+- **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung aus Punkt 57 und die Bedienung beider Zeitanzeigen prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -134,7 +134,7 @@
 
 - [x] Bei laufendem Timer die verbleibende Zeit oben rechts in der Kopfzeile des Dashboards direkt links neben der Uhr anzeigen und jede Sekunde aktualisieren.
 - [x] Beim Wechsel zwischen Timer und Dashboard denselben Countdown ohne Unterbrechung fortsetzen.
-- [x] Die Anzeige ausblenden, sobald der Timer pausiert, zurückgesetzt oder abgelaufen ist.
+- [x] Die Anzeige beim Zurücksetzen oder Ablaufen ausblenden. Bei Pause bleibt sie gemäß Punkt 61 sichtbar.
 
 ## 22. Ruhebild auf dem Dashboard einblenden
 
@@ -365,3 +365,29 @@
 ## 60. Dashboard-Anpassung als Version 0.5.2 veröffentlichen
 
 - [x] Release veröffentlichen und ZIP sowie GitHub Pages prüfen.
+
+## 61. Timer auf dem Dashboard bedienen
+
+- [x] Beim Antippen des laufenden Timers „Pause“ und „Abbruch“ anbieten.
+- [x] Bei „Pause“ den Countdown anhalten und die verbleibende Zeit auf dem Dashboard sichtbar lassen.
+- [x] Beim Antippen des pausierten Timers „Fortsetzen“ und „Abbruch“ anbieten.
+- [x] Mit „Fortsetzen“ ab der angezeigten Restzeit weiterzählen.
+- [x] Mit „Abbruch“ den Timer zurücksetzen und auf dem Dashboard ausblenden.
+
+## 62. Stoppuhr auf dem Dashboard anzeigen und bedienen
+
+- [x] Bei laufender Stoppuhr die verstrichene Zeit einschließlich Sekunden auf dem Dashboard anzeigen und laufend aktualisieren.
+- [x] Beim Antippen der Stoppuhr „Stopp“ und „Abbruch“ anbieten.
+- [x] Mit „Stopp“ die Zeitmessung anhalten und die gemessene Zeit erhalten.
+- [x] Mit „Abbruch“ die Stoppuhr zurücksetzen und auf dem Dashboard ausblenden.
+
+## 63. Timer und Stoppuhr gleichzeitig nutzen
+
+- [x] Wenn beide laufen, Restzeit und verstrichene Zeit gleichzeitig und eindeutig beschriftet auf dem Dashboard anzeigen.
+- [x] Beim Antippen einer Anzeige nur die zugehörigen Optionen aus Punkt 61 oder 62 öffnen.
+- [x] Jede Aktion nur auf die gewählte Zeitmessung anwenden. Die andere läuft unverändert weiter.
+
+## 64. Version 0.6.0 veröffentlichen
+
+- [x] Timer und Stoppuhr im Release-Paket prüfen.
+- [ ] Veröffentlichung mit ZIP, Versionsprüfungen und GitHub Pages kontrollieren.

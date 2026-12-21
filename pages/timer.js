@@ -1,9 +1,11 @@
 let timerSeconds = 300;
 let timerRemaining = timerSeconds;
 let timerInterval = null;
+let timerPaused = false;
 
 let stopwatchSeconds = 0;
 let stopwatchInterval = null;
+let stopwatchStopped = false;
 
 function renderTimer() {
     return `
@@ -64,15 +66,14 @@ function setCustomTimer() {
 }
 
 function setTimer(seconds) {
-    pauseTimer();
     timerSeconds = seconds;
-    timerRemaining = seconds;
-    updateTimerDisplay();
+    resetTimer();
 }
 
 function startTimer() {
     if (timerInterval || timerRemaining <= 0) return;
 
+    timerPaused = false;
     const deadline = Date.now() + timerRemaining * 1000;
     timerInterval = setInterval(() => {
         timerRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -87,13 +88,17 @@ function startTimer() {
 }
 
 function pauseTimer() {
+    if (timerInterval === null) return;
+    timerPaused = timerRemaining > 0;
     clearInterval(timerInterval);
     timerInterval = null;
     updateTimerDisplay();
 }
 
 function resetTimer() {
-    pauseTimer();
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerPaused = false;
     timerRemaining = timerSeconds;
     updateTimerDisplay();
 }
@@ -103,35 +108,81 @@ function updateTimerDisplay() {
     const countdown = document.getElementById("dashboard-timer");
     if (display) display.textContent = formatTime(timerRemaining);
     if (countdown) {
-        countdown.hidden = timerInterval === null || timerRemaining <= 0;
-        countdown.textContent = "⏳ " + formatTime(timerRemaining);
+        countdown.hidden = timerInterval === null && !timerPaused;
+        countdown.textContent = (timerPaused ? "Timer pausiert " : "Timer ") + formatTime(timerRemaining);
+        const dialog = document.getElementById("time-actions");
+        if (countdown.hidden && dialog.open && dialog.dataset.source === "timer") dialog.close();
     }
 }
 
 function startStopwatch() {
     if (stopwatchInterval) return;
 
+    stopwatchStopped = false;
     stopwatchInterval = setInterval(() => {
         stopwatchSeconds++;
         updateStopwatchDisplay();
     }, 1000);
+    updateStopwatchDisplay();
 }
 
 function pauseStopwatch() {
+    if (stopwatchInterval === null) return;
+    stopwatchStopped = true;
     clearInterval(stopwatchInterval);
     stopwatchInterval = null;
+    updateStopwatchDisplay();
 }
 
 function resetStopwatch() {
-    pauseStopwatch();
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+    stopwatchStopped = false;
     stopwatchSeconds = 0;
     updateStopwatchDisplay();
 }
 
 function updateStopwatchDisplay() {
     const display = document.getElementById("stopwatchDisplay");
-    if (!display) return;
-    display.textContent = formatTime(stopwatchSeconds);
+    if (display) display.textContent = formatTime(stopwatchSeconds);
+    const button = document.getElementById("dashboard-stopwatch");
+    if (button) {
+        button.hidden = stopwatchInterval === null && !stopwatchStopped;
+        button.textContent = (stopwatchStopped ? "Stoppuhr gestoppt " : "Stoppuhr ") + formatTime(stopwatchSeconds);
+    }
+}
+
+function initDashboardTimers() {
+    const dialog = document.getElementById("time-actions");
+    const toggle = document.getElementById("time-toggle");
+    const reset = document.getElementById("time-reset");
+
+    function openActions(source, title, label, action, cancel) {
+        dialog.dataset.source = source;
+        document.getElementById("time-title").textContent = title;
+        toggle.textContent = label;
+        toggle.onclick = () => {
+            dialog.close();
+            action();
+        };
+        reset.onclick = () => {
+            dialog.close();
+            cancel();
+        };
+        dialog.showModal();
+    }
+
+    document.getElementById("time-close").onclick = () => dialog.close();
+    document.getElementById("dashboard-timer").onclick = () => {
+        openActions("timer", "Timer", timerPaused ? "Fortsetzen" : "Pause",
+            timerPaused ? startTimer : pauseTimer, resetTimer);
+    };
+    document.getElementById("dashboard-stopwatch").onclick = () => {
+        openActions("stopwatch", "Stoppuhr", stopwatchStopped ? "Fortsetzen" : "Stopp",
+            stopwatchStopped ? startStopwatch : pauseStopwatch, resetStopwatch);
+    };
+    updateTimerDisplay();
+    updateStopwatchDisplay();
 }
 
 function formatTime(totalSeconds) {

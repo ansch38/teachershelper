@@ -12,12 +12,23 @@ function renderDashboard() {
                     `<button data-signal="${label}" aria-haspopup="dialog">${label}</button>`).join("")}
             </div>
             <div class="dashboard-time">
-            <span id="dashboard-timer" role="timer" aria-label="Restzeit" hidden></span>
+            <button id="dashboard-stopwatch" class="time-control" aria-haspopup="dialog" hidden></button>
+            <button id="dashboard-timer" class="time-control" aria-haspopup="dialog" hidden></button>
             <time id="clock"></time>
             <button id="dashboard-gear" aria-label="Dashboard-Einstellungen"
                 title="Dashboard-Einstellungen" aria-haspopup="dialog">⚙︎</button>
             </div>
         </header>
+        <div class="planner">
+            <dialog id="time-actions" aria-labelledby="time-title">
+                <h3 id="time-title"></h3>
+                <div class="tools">
+                    <button class="accent" id="time-toggle"></button>
+                    <button id="time-reset">Abbruch</button>
+                    <button id="time-close">Schließen</button>
+                </div>
+            </dialog>
+        </div>
         <label class="planner current-group">Aktuelle Klasse
             <select id="current-class"><option value="">Bitte eine Klasse auswählen</option></select>
         </label>
@@ -172,7 +183,7 @@ function initDashboard() {
     const quiet = document.getElementById("quiet-screen");
     document.getElementById("quiet-button").onclick = () => quiet.showModal();
     quiet.querySelector("button").onclick = () => quiet.close();
-    updateTimerDisplay();
+    initDashboardTimers();
     const editor = document.getElementById("day-editor");
     const form = editor.querySelector("form");
     const fields = form.elements;
