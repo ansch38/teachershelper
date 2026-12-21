@@ -4,9 +4,9 @@
 
 **21.12.2026 · Punkte 65–67 · Branch `main`**
 
-- **Ergebnis** — In `pages/timer.js` und `styles.css` das Menü an der jeweiligen Zeitanzeige ausgerichtet. `app.js` schließt es beim Seitenwechsel. Timer, Stoppuhr und die vier Dashboard-Aktionen verwenden gemeinsame Farben. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
-- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Abstand, Ausrichtung, Platzierung an den Bildschirmrändern, parallele Bedienung und Timerablauf geprüft. Hintergrund und Textfarbe aller sechs Schaltflächen in allen acht Farbschemata in Chrome verglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57. Version 0.6.1 in `pages/about.js` vorbereitet. Veröffentlichung steht aus.
+- **Ergebnis** — In `pages/timer.js` und `styles.css` das Menü an der jeweiligen Zeitanzeige ausgerichtet. `app.js` schließt es beim Seitenwechsel. Timer, Stoppuhr und die vier Dashboard-Aktionen verwenden gemeinsame Farben. Version 0.6.1 veröffentlicht. Infoseite in `pages/about.js`, Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Abstand, Ausrichtung, Platzierung an den Bildschirmrändern, parallele Bedienung und Timerablauf geprüft. Hintergrund und Textfarbe aller sechs Schaltflächen in allen acht Farbschemata in Chrome verglichen. Beide GitHub-Prüfungen bestanden, öffentliches ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57.
 - **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung und Menüpositionen nach dem Drehen prüfen.
 
 ## 1. Durchzählfunktion
@@ -406,5 +406,5 @@
 ## 67. Version 0.6.1 veröffentlichen
 
 - [x] Menüpositionen und Farben im Release-Paket prüfen.
-- [ ] Release mit deutschen Hinweisen und ZIP veröffentlichen.
-- [ ] Versionsprüfungen, Download und GitHub Pages kontrollieren.
+- [x] Release mit deutschen Hinweisen und ZIP veröffentlichen.
+- [x] Versionsprüfungen, Download und GitHub Pages kontrollieren.
