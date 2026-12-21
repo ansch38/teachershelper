@@ -4,9 +4,9 @@
 
 **21.12.2026 · Punkte 21 und 61–64 · Branch `main`**
 
-- **Ergebnis** — Timer und Stoppuhr auf dem Dashboard einzeln und gemeinsam bedienbar. Pausierte und gestoppte Zeiten bleiben sichtbar. Änderungen in `pages/dashboard.js`, `pages/timer.js`, `styles.css`, `pages/about.js`, `service-worker.js` und `BACKLOG.md`.
-- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Parallelbetrieb, Seitenwechsel, Pause, Stopp, Fortsetzen, Abbruch und Timerablauf bei geöffneten Dialogen geprüft.
-- **Offen** — Geräteprüfungen für 8, 48 und 57. Veröffentlichung von 0.6.0 vorbereitet.
+- **Ergebnis** — Version 0.6.0 veröffentlicht. Timer und Stoppuhr sind auf dem Dashboard einzeln und gemeinsam bedienbar. Pausierte und gestoppte Zeiten bleiben sichtbar. Änderungen in `pages/dashboard.js`, `pages/timer.js`, `styles.css`, `pages/about.js`, `service-worker.js` und `BACKLOG.md`.
+- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Parallelbetrieb, Seitenwechsel, Pause, Stopp, Fortsetzen, Abbruch und Timerablauf bei geöffneten Dialogen geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57.
 - **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung aus Punkt 57 und die Bedienung beider Zeitanzeigen prüfen.
 
 ## 1. Durchzählfunktion
@@ -390,4 +390,4 @@
 ## 64. Version 0.6.0 veröffentlichen
 
 - [x] Timer und Stoppuhr im Release-Paket prüfen.
-- [ ] Veröffentlichung mit ZIP, Versionsprüfungen und GitHub Pages kontrollieren.
+- [x] Veröffentlichung mit ZIP, Versionsprüfungen und GitHub Pages kontrollieren.
