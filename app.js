@@ -26,6 +26,7 @@ function showPage(page) {
         toggle.setAttribute("aria-expanded", "false");
         toggle.focus();
     }
+    document.getElementById("time-actions")?.close();
     app.scrollTop = 0;
 
     if (!pages[page]) {

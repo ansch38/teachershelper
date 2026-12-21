@@ -802,23 +802,22 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
     gap: 12px;
     margin-left: auto;
 }
-.time-control, #quiet-button {
-    border: 0;
-    border-radius: 12px;
-    padding: 8px 14px;
-    font-weight: 600;
-    color: var(--ink);
+#time-actions {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(360px, calc(100vw - 16px));
+    max-height: calc(100dvh - 16px);
+    padding: 14px;
+    box-shadow: 0 6px 24px #102b4526;
 }
-#dashboard-timer { background: #fae7bc; }
-#dashboard-stopwatch { background: var(--mist); }
+#time-actions::backdrop { background: #102b451a; }
+#time-actions .tools { margin-bottom: 0; }
+#time-actions button { flex: 1; padding-inline: 8px; }
 .time-control {
-    font-size: 18px;
-    cursor: pointer;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
 }
-#quiet-button { background: #f3dfe1; font-size: 18px; cursor: pointer; }
-#quiet-button:hover { background: #edcccf; }
 #quiet-screen, #signal-screen {
     width: 100vw;
     height: 100dvh;
@@ -1026,7 +1025,7 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
 #create-class-link { margin-top: 10px; }
 
 .class-signals { display: flex; flex-wrap: wrap; gap: 8px; }
-.class-signals [data-signal] {
+.time-control, .class-signals button {
     background: var(--mist);
     border: 0;
     border-radius: 12px;
@@ -1036,7 +1035,7 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
     font-weight: 600;
     cursor: pointer;
 }
-.class-signals [data-signal]:hover { background: var(--sidebar); }
+.time-control:hover, .class-signals button:hover { background: var(--sidebar); }
 #signal-screen { padding: 0; background: var(--paper); }
 #signal-screen svg { width: min(66vw, 52dvh); }
 #signal-screen strong { font-size: min(11vw, 13dvh); }

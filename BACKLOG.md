@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**21.12.2026 · Punkte 21 und 61–64 · Branch `main`**
+**21.12.2026 · Punkte 65–67 · Branch `main`**
 
-- **Ergebnis** — Version 0.6.0 veröffentlicht. Timer und Stoppuhr sind auf dem Dashboard einzeln und gemeinsam bedienbar. Pausierte und gestoppte Zeiten bleiben sichtbar. Änderungen in `pages/dashboard.js`, `pages/timer.js`, `styles.css`, `pages/about.js`, `service-worker.js` und `BACKLOG.md`.
-- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Parallelbetrieb, Seitenwechsel, Pause, Stopp, Fortsetzen, Abbruch und Timerablauf bei geöffneten Dialogen geprüft. Beide GitHub-Prüfungen bestanden, ZIP und GitHub Pages abgeglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57.
-- **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung aus Punkt 57 und die Bedienung beider Zeitanzeigen prüfen.
+- **Ergebnis** — In `pages/timer.js` und `styles.css` das Menü an der jeweiligen Zeitanzeige ausgerichtet. `app.js` schließt es beim Seitenwechsel. Timer, Stoppuhr und die vier Dashboard-Aktionen verwenden gemeinsame Farben. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Abstand, Ausrichtung, Platzierung an den Bildschirmrändern, parallele Bedienung und Timerablauf geprüft. Hintergrund und Textfarbe aller sechs Schaltflächen in allen acht Farbschemata in Chrome verglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57. Version 0.6.1 in `pages/about.js` vorbereitet. Veröffentlichung steht aus.
+- **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung und Menüpositionen nach dem Drehen prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -391,3 +391,20 @@
 
 - [x] Timer und Stoppuhr im Release-Paket prüfen.
 - [x] Veröffentlichung mit ZIP, Versionsprüfungen und GitHub Pages kontrollieren.
+
+## 65. Menüs an den Zeitanzeigen öffnen
+
+- [x] Das Menü direkt unter der angetippten Timer- oder Stoppuhranzeige öffnen.
+- [x] Bei Platzmangel nach oben ausweichen und die Position an den Bildschirmrändern begrenzen.
+- [x] Beide Zeitmessungen weiterhin unabhängig bedienen können.
+
+## 66. Einheitliche Farben auf dem Dashboard
+
+- [x] Für Timer, Stoppuhr, „Zu laut“, „Pause“, „Frühstück“ und „Schulschluss“ dieselben Hintergrund- und Textfarben aus dem aktiven Farbschema verwenden.
+- [x] Beim Überfahren mit dem Mauszeiger alle sechs Schaltflächen gleich hervorheben.
+
+## 67. Version 0.6.1 veröffentlichen
+
+- [x] Menüpositionen und Farben im Release-Paket prüfen.
+- [ ] Release mit deutschen Hinweisen und ZIP veröffentlichen.
+- [ ] Versionsprüfungen, Download und GitHub Pages kontrollieren.

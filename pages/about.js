@@ -2,6 +2,14 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.6.1",
+        date: "2026-12-21",
+        improvements: [
+            "Die Menüs von Timer und Stoppuhr öffnen sich direkt an der jeweiligen Anzeige.",
+            "Beide Zeitanzeigen und die vier Dashboard-Aktionen verwenden in jedem Farbschema einheitliche Farben."
+        ]
+    },
+    {
         version: "0.6.0",
         date: "2026-12-21",
         features: ["Timer und Stoppuhr lassen sich auf dem Dashboard gleichzeitig anzeigen und getrennt bedienen."]
