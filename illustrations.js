@@ -43,11 +43,13 @@ function schoolPicture(name) {
             + rect(24, 35, 16, 13, yellow) + dot(37, 24, 5, red),
         Pause: () => dot(32,32,27,yellow) + path("M6 38Q30 46 45 9M24 6Q22 36 56 44M10 16Q24 21 32 39Q38 50 33 59", red),
         Frühstück: () => apple,
-        Weihnachtsferien: () => rect(27, 49, 10, 12, "#bc7546", 1)
-            + path("M32 10L17 29H23L11 42H18L6 55H58L46 42H53L41 29H47Z", "#49ba88")
-            + path("M32 2L35 8L42 9L37 14L38 20L32 17L26 20L27 14L22 9L29 8Z", yellow)
-            + dot(29, 27, 3, red) + dot(39, 34, 3, yellow) + dot(23, 38, 3, blue)
-            + dot(31, 47, 3, yellow) + dot(45, 49, 3, red) + dot(17, 49, 3, red),
+        Ferien: () => path("M30 43C15 55 42 61 53 50")
+            + path("M30 44L5 19L25 3L52 13Z", yellow)
+            + path("M5 19L25 3L27 16Z", red)
+            + path("M27 16L52 13L30 44Z", blue)
+            + path("M5 19L27 16L30 44Z", green)
+            + path("M20 46L31 54L32 46L20 54Z", red)
+            + path("M37 52L48 60L48 51L37 61Z", yellow),
         Schulschluss: () => path("M22 18V12Q32 1 42 12V18", yellow) + rect(11, 14, 42, 44, blue, 12)
             + rect(16, 34, 32, 19, yellow, 6) + path("M17 41H47M41 41V46") + dot(32,24,5,red)
     };

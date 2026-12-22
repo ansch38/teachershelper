@@ -2,6 +2,12 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.8.0",
+        date: "2026-12-23",
+        features: ["Am letzten Schultag vor den Ferien zeigt das Dashboard den Button „Ferien“ mit einem bunten Drachen und dem Gruß „Schöne Ferien!“."],
+        improvements: ["Die App berücksichtigt Wochenenden und gemeldete Feiertage im Bundesland aus den Stundenplaneinstellungen."]
+    },
+    {
         version: "0.7.0",
         date: "2026-12-22",
         features: ["Der neue Button „Weihnachtsferien“ zeigt einen geschmückten Tannenbaum mit Weihnachts- und Neujahrsgruß. „Schulschluss“ zeigt weiterhin den Rucksack."]

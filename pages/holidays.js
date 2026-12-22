@@ -27,6 +27,60 @@ function timetableOptions() {
     </dialog>`;
 }
 
+function holidayQuery(region, validFrom, validTo) {
+    return new URLSearchParams({
+        countryIsoCode: "DE", subdivisionCode: "DE-" + region,
+        languageIsoCode: "DE", validFrom, validTo
+    }).toString();
+}
+
+async function fetchHolidays(type, query, signal) {
+    const response = await fetch("https://openholidaysapi.org/" + type + "?" + query,
+        { signal, referrerPolicy: "no-referrer" });
+    if (!response.ok) throw Error();
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw Error();
+    return entries;
+}
+
+let lastBreakCheck;
+
+async function isLastDayBeforeBreak(day) {
+    if (schoolDayIndex(day) >= 5) return false;
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 10000);
+    try {
+        const region = loadData("timetable.preferences", {})?.region;
+        if (!Object.hasOwn(federalStates, region)) return false;
+        const query = holidayQuery(region, day, shiftDay(day, 7));
+        if (lastBreakCheck?.query === query) return lastBreakCheck.visible;
+        const breaks = await fetchHolidays("SchoolHolidays", query, request.signal);
+        const includes = (entries, date) => entries.some(item =>
+            item.startDate <= date && date <= item.endDate);
+        let visible = false;
+        if (!includes(breaks, day) && breaks.some(item => item.startDate > day)) {
+            const holidays = await fetchHolidays("PublicHolidays", query, request.signal);
+            if (!includes(holidays, day)) {
+                // Nur Wochenenden und Feiertage dürfen vor dem Ferienbeginn liegen.
+                for (let offset = 1; offset <= 7; offset++) {
+                    const next = shiftDay(day, offset);
+                    if (breaks.some(item => item.startDate === next && item.endDate >= next)) {
+                        visible = true;
+                        break;
+                    }
+                    if (schoolDayIndex(next) < 5 && !includes(holidays, next)) break;
+                }
+            }
+        }
+        lastBreakCheck = {query, visible};
+        return visible;
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
 function holidayDisplay(root) {
     const message = root.querySelector("#holiday-message");
     const cache = new Map();
@@ -38,20 +92,13 @@ function holidayDisplay(root) {
         if (!options.holidays || !federalStates[options.region]) return;
         const request = new AbortController();
         pending = request;
-        const query = new URLSearchParams({
-            countryIsoCode: "DE", subdivisionCode: "DE-" + options.region,
-            languageIsoCode: "DE", validFrom: days[0], validTo: days[days.length - 1]
-        }).toString();
+        const query = holidayQuery(options.region, days[0], days[days.length - 1]);
         const timeout = setTimeout(() => request.abort(), 10000);
         try {
             let holidays = cache.get(query);
             if (!holidays) {
                 message.textContent = "Ferien werden geladen …";
-                const response = await fetch("https://openholidaysapi.org/SchoolHolidays?" + query,
-                    { signal: request.signal, referrerPolicy: "no-referrer" });
-                if (!response.ok) throw Error();
-                holidays = await response.json();
-                if (!Array.isArray(holidays)) throw Error();
+                holidays = await fetchHolidays("SchoolHolidays", query, request.signal);
                 cache.set(query, holidays);
             }
             if (request !== pending || !root.isConnected) return;
