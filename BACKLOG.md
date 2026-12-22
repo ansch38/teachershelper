@@ -4,9 +4,9 @@
 
 **23.12.2026 · Punkte 70 und 71 · Branch `main`**
 
-- **Ergebnis** — Saisonunabhängiger Feriengruß mit Drachen in `pages/dashboard.js`, `illustrations.js` und `styles.css`. `pages/holidays.js` prüft das Bundesland aus dem Stundenplan unabhängig von der dortigen Ferienanzeige. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
-- **Prüfung** — Chrome mit simulierten Ferienterminen, Wochenende, Feiertag, fehlendem Bundesland, Netzfehler, Tageswechsel und Bildwechsel. Beide OpenHolidays-Endpunkte für Baden-Württemberg erfolgreich abgerufen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57. Schulinterne freie Tage sind unbekannt. Version 0.8.0 in `pages/about.js` vorbereitet.
+- **Ergebnis** — Saisonunabhängiger Feriengruß mit Drachen in `pages/dashboard.js`, `illustrations.js` und `styles.css`. `pages/holidays.js` prüft das Bundesland aus dem Stundenplan unabhängig von der dortigen Ferienanzeige. Version 0.8.0 veröffentlicht. Infoseite in `pages/about.js`, Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — Chrome mit simulierten Ferienterminen, Wochenende, Feiertag, fehlendem Bundesland, Netzfehler, Tageswechsel und Bildwechsel. Beide OpenHolidays-Endpunkte für Baden-Württemberg erfolgreich abgerufen. Beide GitHub-Prüfungen bestanden, öffentliches ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57. Schulinterne freie Tage sind unbekannt.
 - **Nächster Schritt** — Auf dem iPad mit eingestelltem Bundesland den Feriengruß am letzten Schultag prüfen.
 
 ## 1. Durchzählfunktion
@@ -430,5 +430,5 @@
 ## 71. Version 0.8.0 veröffentlichen
 
 - [x] Ferienanzeige im Release-Paket prüfen.
-- [ ] GitHub-Release mit deutschen Hinweisen und ZIP veröffentlichen.
-- [ ] Versionsprüfungen, Download und GitHub Pages kontrollieren.
+- [x] GitHub-Release mit deutschen Hinweisen und ZIP veröffentlichen.
+- [x] Versionsprüfungen, Download und GitHub Pages kontrollieren.
