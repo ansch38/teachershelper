@@ -8,7 +8,7 @@ function renderDashboard() {
             <h2>Dashboard</h2>
             <div class="class-signals">
                 <button id="quiet-button" aria-haspopup="dialog">Zu laut</button>
-                ${["Pause", "Frühstück", "Schulschluss"].map(label =>
+                ${["Pause", "Frühstück", "Schulschluss", "Weihnachtsferien"].map(label =>
                     `<button data-signal="${label}" aria-haspopup="dialog">${label}</button>`).join("")}
             </div>
             <div class="dashboard-time">
@@ -39,6 +39,7 @@ function renderDashboard() {
             <button type="button" aria-label="Bild schließen">
                 <span></span>
                 <strong id="signal-title"></strong>
+                <span id="holiday-greeting" hidden>Frohe Weihnachten<br>und einen guten Rutsch ins neue Jahr!</span>
                 <small>Zum Schließen tippen</small>
             </button>
         </dialog>
@@ -176,6 +177,10 @@ function initDashboard() {
             const label = button.dataset.signal;
             signal.querySelector("span").innerHTML = schoolPicture(label);
             signal.querySelector("strong").textContent = label;
+            const greeting = document.getElementById("holiday-greeting");
+            greeting.hidden = label !== "Weihnachtsferien";
+            if (greeting.hidden) signal.removeAttribute("aria-describedby");
+            else signal.setAttribute("aria-describedby", greeting.id);
             signal.showModal();
         };
     }

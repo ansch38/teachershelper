@@ -1039,6 +1039,15 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
 #signal-screen { padding: 0; background: var(--paper); }
 #signal-screen svg { width: min(66vw, 52dvh); }
 #signal-screen strong { font-size: min(11vw, 13dvh); }
+#signal-screen:has(#holiday-greeting:not([hidden])) svg { width: min(58vw, 37dvh); }
+#signal-screen:has(#holiday-greeting:not([hidden])) strong { font-size: min(9vw, 11dvh); }
+#holiday-greeting {
+    max-width: 92vw;
+    font-size: min(5.5vw, 5.5dvh);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+}
 #signal-screen small { font-size: clamp(14px, 2.4vh, 24px); }
 .number-practice section:first-child { grid-column: 1 / -1; }
 .number-practice li { overflow-wrap: anywhere; }

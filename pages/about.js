@@ -2,6 +2,11 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.7.0",
+        date: "2026-12-22",
+        features: ["Der neue Button „Weihnachtsferien“ zeigt einen geschmückten Tannenbaum mit Weihnachts- und Neujahrsgruß. „Schulschluss“ zeigt weiterhin den Rucksack."]
+    },
+    {
         version: "0.6.1",
         date: "2026-12-21",
         improvements: [

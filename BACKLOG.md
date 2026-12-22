@@ -2,12 +2,12 @@
 
 ## Aktueller Stand
 
-**21.12.2026 · Punkte 65–67 · Branch `main`**
+**22.12.2026 · Punkte 68 und 69 · Branch `main`**
 
-- **Ergebnis** — In `pages/timer.js` und `styles.css` das Menü an der jeweiligen Zeitanzeige ausgerichtet. `app.js` schließt es beim Seitenwechsel. Timer, Stoppuhr und die vier Dashboard-Aktionen verwenden gemeinsame Farben. Version 0.6.1 veröffentlicht. Infoseite in `pages/about.js`, Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
-- **Prüfung** — Chrome mit separatem Profil bei 500, 768, 1024 und 1366 Pixeln. Abstand, Ausrichtung, Platzierung an den Bildschirmrändern, parallele Bedienung und Timerablauf geprüft. Hintergrund und Textfarbe aller sechs Schaltflächen in allen acht Farbschemata in Chrome verglichen. Beide GitHub-Prüfungen bestanden, öffentliches ZIP und GitHub Pages abgeglichen.
-- **Offen** — Geräteprüfungen für 8, 48 und 57.
-- **Nächster Schritt** — Auf dem iPad die Dashboard-Anordnung und Menüpositionen nach dem Drehen prüfen.
+- **Ergebnis** — „Schulschluss“ wieder ohne Gruß. Eigener Button „Weihnachtsferien“ mit Tannenbaum und Gruß in `pages/dashboard.js`, `illustrations.js` und `styles.css` ergänzt. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — In Chrome mit separatem Profil bei vier Fenstergrößen die Sichtbarkeit, den Platzbedarf, den Bildwechsel und das Schließen geprüft.
+- **Offen** — Geräteprüfungen für 8, 48 und 57. Version 0.7.0 in `pages/about.js` vorbereitet. Veröffentlichung steht aus.
+- **Nächster Schritt** — Den Gruß auf dem iPad im Hoch- und Querformat prüfen.
 
 ## 1. Durchzählfunktion
 
@@ -408,3 +408,15 @@
 - [x] Menüpositionen und Farben im Release-Paket prüfen.
 - [x] Release mit deutschen Hinweisen und ZIP veröffentlichen.
 - [x] Versionsprüfungen, Download und GitHub Pages kontrollieren.
+
+## 68. Eigene Verabschiedung in die Weihnachtsferien
+
+- [x] „Schulschluss“ mit dem bisherigen Rucksack und ohne Weihnachtsgruß anzeigen.
+- [x] Über den separaten Button „Weihnachtsferien“ einen geschmückten Tannenbaum mit „Frohe Weihnachten und einen guten Rutsch ins neue Jahr!“ anzeigen.
+- [x] Das Bild durch Antippen schließen und den Gruß bei allen anderen Bildern ausblenden.
+
+## 69. Version 0.7.0 veröffentlichen
+
+- [x] Abschiedsbilder im Release-Paket prüfen.
+- [ ] GitHub-Release mit deutschen Hinweisen und ZIP veröffentlichen.
+- [ ] Versionsprüfungen, Download und GitHub Pages kontrollieren.
