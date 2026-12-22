@@ -4,9 +4,9 @@
 
 **22.12.2026 · Punkte 68 und 69 · Branch `main`**
 
-- **Ergebnis** — „Schulschluss“ wieder ohne Gruß. Eigener Button „Weihnachtsferien“ mit Tannenbaum und Gruß in `pages/dashboard.js`, `illustrations.js` und `styles.css` ergänzt. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
-- **Prüfung** — In Chrome mit separatem Profil bei vier Fenstergrößen die Sichtbarkeit, den Platzbedarf, den Bildwechsel und das Schließen geprüft.
-- **Offen** — Geräteprüfungen für 8, 48 und 57. Version 0.7.0 in `pages/about.js` vorbereitet. Veröffentlichung steht aus.
+- **Ergebnis** — Version 0.7.0 veröffentlicht und `pages/about.js` aktualisiert. „Schulschluss“ bleibt ohne Gruß. Eigener Button „Weihnachtsferien“ mit Tannenbaum und Gruß in `pages/dashboard.js`, `illustrations.js` und `styles.css` ergänzt. Cache-Version in `service-worker.js` erhöht und `BACKLOG.md` aktualisiert.
+- **Prüfung** — In Chrome mit separatem Profil bei vier Fenstergrößen die Sichtbarkeit, den Platzbedarf, den Bildwechsel und das Schließen geprüft. Beide GitHub-Prüfungen bestanden, öffentliches ZIP und GitHub Pages abgeglichen.
+- **Offen** — Geräteprüfungen für 8, 48 und 57.
 - **Nächster Schritt** — Den Gruß auf dem iPad im Hoch- und Querformat prüfen.
 
 ## 1. Durchzählfunktion
@@ -418,5 +418,5 @@
 ## 69. Version 0.7.0 veröffentlichen
 
 - [x] Abschiedsbilder im Release-Paket prüfen.
-- [ ] GitHub-Release mit deutschen Hinweisen und ZIP veröffentlichen.
-- [ ] Versionsprüfungen, Download und GitHub Pages kontrollieren.
+- [x] GitHub-Release mit deutschen Hinweisen und ZIP veröffentlichen.
+- [x] Versionsprüfungen, Download und GitHub Pages kontrollieren.
