@@ -27,6 +27,7 @@ function showPage(page) {
         toggle.focus();
     }
     document.getElementById("time-actions")?.close();
+    document.getElementById("dashboard-options")?.close();
     app.scrollTop = 0;
 
     if (!pages[page]) {

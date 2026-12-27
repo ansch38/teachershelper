@@ -5,7 +5,6 @@ const seasons = ["🌷 Frühling", "🌻 Sommer", "🍂 Herbst", "⛄ Winter"];
 function renderDashboard() {
     return `
         <header class="dashboard-heading">
-            <h2>Dashboard</h2>
             <div class="class-signals">
                 <button id="quiet-button" aria-haspopup="dialog">Zu laut</button>
                 ${["Pause", "Frühstück", "Schulschluss"].map(label =>
@@ -98,7 +97,11 @@ function renderDashboard() {
                 </section>
             </div>
             <section class="card" id="today-materials">
-                <h3>Materialien</h3>
+                <div class="material-heading planner">
+                    <h3>Materialien</h3>
+                    <button id="clear-dashboard-materials" aria-label="Materialauswahl leeren" disabled>Leeren</button>
+                </div>
+                <div id="material-error" role="alert"></div>
                 <div class="selected-materials"></div>
             </section>
             <button type="button" class="card weather-card" aria-haspopup="dialog">
@@ -169,6 +172,40 @@ function daysInMonth(year, month) {
     return date.getUTCDate();
 }
 
+function openDashboardMenu(dialog, button) {
+    // Auch beim Umbruch der Kopfzeile oder Ablauf des anderen Timers am Auslöser bleiben.
+    function reposition() {
+        if (!dialog.open || !dialog.isConnected) return;
+        const anchor = button.getBoundingClientRect();
+        const { width, height } = dialog.getBoundingClientRect();
+        const gap = 8;
+        const x = anchor.left + (anchor.width - width) / 2;
+        const below = anchor.bottom + gap;
+        const above = anchor.top - height - gap;
+        const bottomLimit = document.documentElement.clientHeight - height - gap;
+        const y = below > bottomLimit && above >= gap ? above : below;
+        const left = Math.max(gap, Math.min(x, document.documentElement.clientWidth - width - gap));
+        const top = Math.max(gap, Math.min(y, bottomLimit));
+        dialog.style.left = left + "px";
+        dialog.style.top = top + "px";
+    }
+
+    dialog.showModal();
+    const observer = new ResizeObserver(reposition);
+    observer.observe(document.getElementById("dashboard-timer"));
+    observer.observe(document.querySelector(".dashboard-time"));
+    observer.observe(document.querySelector(".dashboard-heading"));
+    observer.observe(dialog);
+    window.addEventListener("resize", reposition);
+    document.getElementById("app").addEventListener("scroll", reposition);
+    dialog.addEventListener("close", () => {
+        observer.disconnect();
+        window.removeEventListener("resize", reposition);
+        document.getElementById("app").removeEventListener("scroll", reposition);
+    }, {once: true});
+    reposition();
+}
+
 function initDashboard() {
     const clock = document.getElementById("clock");
     const signal = document.getElementById("signal-screen");
@@ -191,10 +228,18 @@ function initDashboard() {
     const status = document.getElementById("day-status");
     const refreshPlan = initDashboardPlan(status);
     const picker = document.getElementById("current-class");
+    const clearButton = document.getElementById("clear-dashboard-materials");
+    const materialError = document.getElementById("material-error");
+    clearButton.onclick = () => {
+        if (storeMaterialSelection([], materialError)) refreshMaterials();
+    };
     function refreshMaterials() {
+        clearButton.disabled = true;
         const list = document.querySelector("#today-materials .selected-materials");
         try {
-            displayMaterials(list, loadSelectedMaterials(), schoolClass(picker.value)?.grade !== 4);
+            const materials = loadSelectedMaterials();
+            displayMaterials(list, materials, schoolClass(picker.value)?.grade !== 4);
+            clearButton.disabled = !materials.length;
         } catch {
             list.textContent = "Materialien konnten nicht geladen werden.";
         }
@@ -359,10 +404,11 @@ function initDashboardPlan(status) {
         }
     }
 
-    document.getElementById("dashboard-gear").onclick = () => {
+    const gear = document.getElementById("dashboard-gear");
+    gear.onclick = () => {
         form.elements.schedule.value = mode;
         error.textContent = "";
-        dialog.showModal();
+        openDashboardMenu(dialog, gear);
     };
     form.querySelector('button[type="button"]').onclick = () => dialog.close();
     form.onsubmit = event => {

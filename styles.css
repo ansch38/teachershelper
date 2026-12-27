@@ -406,6 +406,8 @@ main {
 }
 .day-panel .weather-card strong { font-size: clamp(17px, 1.8vw, 22px); }
 #today-plan, #today-materials { container-type: inline-size; }
+.material-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.material-heading button:disabled { color: var(--ink); opacity: .6; cursor: default; }
 #today-materials .selected-materials {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
     margin-top: 12px;
@@ -802,7 +804,7 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
     gap: 12px;
     margin-left: auto;
 }
-#time-actions {
+#dashboard-options, #time-actions {
     position: fixed;
     inset: auto;
     margin: 0;
@@ -811,7 +813,7 @@ button:focus-visible { outline: 3px solid #405974; outline-offset: 2px; }
     padding: 14px;
     box-shadow: 0 6px 24px #102b4526;
 }
-#time-actions::backdrop { background: #102b451a; }
+#dashboard-options::backdrop, #time-actions::backdrop { background: #102b451a; }
 #time-actions .tools { margin-bottom: 0; }
 #time-actions button { flex: 1; padding-inline: 8px; }
 .time-control {

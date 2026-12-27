@@ -157,23 +157,6 @@ function initDashboardTimers() {
     const toggle = document.getElementById("time-toggle");
     const reset = document.getElementById("time-reset");
 
-    // Auch beim Umbruch der Kopfzeile oder Ablauf des anderen Timers am Auslöser bleiben.
-    function positionMenu(button) {
-        if (!dialog.open || !dialog.isConnected) return;
-        const anchor = button.getBoundingClientRect();
-        const { width, height } = dialog.getBoundingClientRect();
-        const gap = 8;
-        const x = anchor.left + (anchor.width - width) / 2;
-        const below = anchor.bottom + gap;
-        const above = anchor.top - height - gap;
-        const bottomLimit = document.documentElement.clientHeight - height - gap;
-        const y = below > bottomLimit && above >= gap ? above : below;
-        const left = Math.max(gap, Math.min(x, document.documentElement.clientWidth - width - gap));
-        const top = Math.max(gap, Math.min(y, bottomLimit));
-        dialog.style.left = left + "px";
-        dialog.style.top = top + "px";
-    }
-
     function openActions(source, title, label, action, cancel) {
         dialog.dataset.source = source;
         document.getElementById("time-title").textContent = title;
@@ -186,22 +169,7 @@ function initDashboardTimers() {
             dialog.close();
             cancel();
         };
-        dialog.showModal();
-        const button = document.getElementById("dashboard-" + source);
-        const reposition = () => positionMenu(button);
-        const observer = new ResizeObserver(reposition);
-        observer.observe(document.getElementById("dashboard-timer"));
-        observer.observe(document.querySelector(".dashboard-time"));
-        observer.observe(document.querySelector(".dashboard-heading"));
-        observer.observe(dialog);
-        window.addEventListener("resize", reposition);
-        document.getElementById("app").addEventListener("scroll", reposition);
-        dialog.addEventListener("close", () => {
-            observer.disconnect();
-            window.removeEventListener("resize", reposition);
-            document.getElementById("app").removeEventListener("scroll", reposition);
-        }, {once: true});
-        reposition();
+        openDashboardMenu(dialog, document.getElementById("dashboard-" + source));
     }
 
     document.getElementById("time-close").onclick = () => dialog.close();

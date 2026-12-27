@@ -2,6 +2,12 @@ const projectUrl = "https://github.com/ansch38/teachershelper";
 // Neueste Version zuerst. Die Infoseite und die Releaseprüfung nutzen diesen Eintrag.
 const projectHistory = [
     {
+        version: "0.9.0",
+        date: "2026-12-27",
+        features: ["Die Materialauswahl lässt sich direkt auf dem Dashboard leeren."],
+        improvements: ["Die Einstellungen öffnen sich am Zahnrad. Die Kopfzeile hat mehr Platz für die Bedienelemente.", "Die Infoseite zeigt nur noch die aktuelle Version."]
+    },
+    {
         version: "0.8.0",
         date: "2026-12-23",
         features: ["Am letzten Schultag vor den Ferien zeigt das Dashboard den Button „Ferien“ mit einem bunten Drachen und dem Gruß „Schöne Ferien!“."],
@@ -89,7 +95,7 @@ const projectHistory = [
 const currentVersion = projectHistory[0].version;
 
 function releaseEntry({ version, archived, date, features, improvements, fixes }) {
-    const title = "Version " + version;
+    const title = `Version <strong id="app-version">${version}</strong>`;
     const development = version?.endsWith("-dev");
     const path = "releases/tag/v" + version;
     const groups = [
@@ -110,10 +116,8 @@ function releaseEntry({ version, archived, date, features, improvements, fixes }
 }
 
 function renderAbout() {
-    const history = [...projectHistory].sort((a, b) => b.date.localeCompare(a.date));
     return `<div class="about">
         <h2>Über den Lehrerhelfer</h2>
-        <p>Aktuelle Version <strong id="app-version">${currentVersion}</strong></p>
         <section class="card">
             <h3>Unterricht planen und begleiten</h3>
             <p>Mit dem Lehrerhelfer verwaltest du Klassen, Anwesenheiten und Stundenpläne.
@@ -127,8 +131,7 @@ function renderAbout() {
         </section>
         <section class="card">
             <h3>Releaseinformationen</h3>
-            ${history.some(entry => entry.version && !entry.version.endsWith("-dev")) ? "" : "<p>Eine nummerierte Veröffentlichung steht noch aus.</p>"}
-            ${history.map(releaseEntry).join("")}
+            ${releaseEntry(projectHistory[0])}
         </section>
     </div>`;
 }

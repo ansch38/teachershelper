@@ -109,15 +109,20 @@ function toggleMaterial(material, checked) {
     saveMaterials(next);
 }
 
-function saveMaterials(next) {
-    const status = document.querySelector(".selected-area [role=alert]");
+function storeMaterialSelection(next, status) {
     try {
         saveData("selectedMaterials", next);
         selectedMaterials = next;
         status.textContent = "";
+        return true;
     } catch {
         status.textContent = "Die Auswahl konnte nicht gespeichert werden.";
+        return false;
     }
+}
+
+function saveMaterials(next) {
+    storeMaterialSelection(next, document.querySelector(".selected-area [role=alert]"));
     restoreMaterialCheckboxes();
     updateMaterialList();
 }
