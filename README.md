@@ -58,6 +58,6 @@ Während der Entwicklung trägt die nächste Version den Zusatz `-dev`.
 
 1. Im obersten Eintrag den Zusatz `-dev` entfernen, das Veröffentlichungsdatum als `JJJJ-MM-TT` setzen und die Änderungen zusammenfassen. Frühere Veröffentlichungen darunter erhalten.
 2. Die Infoseite prüfen. Mit Node.js lässt sich der geplante Tag vorab testen, zum Beispiel für Version 0.4.0 mit `export RELEASE_TAG=v0.4.0` und anschließend `cat pages/about.js scripts/check-release.js | node`.
-3. Änderungen und Backlog gemeinsam committen. Den Tag im Format `vX.Y.Z` für genau diesen Commit auf GitHub bereitstellen. Vor dem Erstellen des Releases die erfolgreiche Versionsprüfung abwarten.
+3. Die Änderungen committen. Für Release-Archive nur versionierte Projektdateien verwenden. Den Tag im Format `vX.Y.Z` für genau diesen Commit auf GitHub bereitstellen. Vor dem Erstellen des Releases die erfolgreiche Versionsprüfung abwarten.
 4. Beim Veröffentlichen des GitHub-Releases läuft die Prüfung erneut. Sie meldet Abweichungen zwischen Tag, sichtbarer Version und neuestem Releaseeintrag. Sie macht eine Veröffentlichung nicht automatisch rückgängig.
 5. Für die nächste Entwicklung einen neuen Eintrag mit dem Zusatz `-dev` voranstellen.

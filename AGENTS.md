@@ -4,15 +4,15 @@ Diese Regeln gelten für das gesamte Repository. Schreibe die Benutzeroberfläch
 
 ## Arbeitsbeginn und Übergabe
 
-1. Lies vor jeder Aufgabe den Abschnitt „Aktueller Stand“ und die betroffenen Punkte in `BACKLOG.md`. Prüfe mit `git status --short --branch`, welche Änderungen bereits vorliegen. Erhalte fremde Änderungen.
-2. **Aktualisiere bei jeder Änderung auch `BACKLOG.md`**, einschließlich Fehlerkorrekturen und Dokumentationsarbeiten. Fasse zusammengehörige Bearbeitungen in einer Übergabe zusammen. Aktualisiere sie auch vor einer Unterbrechung.
+1. Wenn das lokale Backlog vorhanden ist, lies vor jeder Aufgabe den Abschnitt „Aktueller Stand“ und die betroffenen Punkte in `BACKLOG.md`. Prüfe mit `git status --short --branch`, welche Änderungen bereits vorliegen. Erhalte fremde Änderungen.
+2. **Aktualisiere bei jeder Änderung auch die lokale `BACKLOG.md`, sofern vorhanden**, einschließlich Fehlerkorrekturen und Dokumentationsarbeiten. Fasse zusammengehörige Bearbeitungen in einer Übergabe zusammen. Aktualisiere sie auch vor einer Unterbrechung.
 3. Behalte bestehende Nummern bei. Ergänze neue Aufgaben fortlaufend mit einzeln prüfbaren Kriterien. Markiere nur erfüllte Kriterien mit `[x]`. Lasse offene Arbeiten und ausstehende Praxisprüfungen mit `[ ]` sichtbar.
 4. Ersetze den Abschnitt „Aktueller Stand“ durch eine kurze Übergabe mit Datum, betroffenen Punkten und Dateien, Ergebnis, durchgeführten Prüfungen, offenen Fragen und dem nächsten konkreten Schritt. Halte unerledigte Aufgaben dauerhaft in der Checkliste fest. Verweise nicht auf Chatverläufe oder lokale absolute Pfade.
-5. Prüfe vor Abschluss `git diff --check` und `git status --short`. Achte auf neue, noch nicht von Git erfasste Dateien. Bei einem Commit gehören Umsetzung und Backlog in denselben Commit.
+5. Prüfe vor Abschluss `git diff --check` und `git status --short`. Achte auf neue, noch nicht von Git erfasste Dateien. Das private Backlog bleibt lokal. Schließe es aus Commits, Uploads und Release-Archiven aus.
 
 ### Wechsel zwischen Rechnern
 
-Git überträgt nur versionierte und gepushte Änderungen. Prüfe am bisherigen PC auch neue Dateien, committe die zusammengehörigen Änderungen und pushe den Arbeitsbranch nach Freigabe. Prüfe am Ziel-PC zuerst den Arbeitsbaum. Wechsle bei sauberem Arbeitsbaum auf denselben Branch, aktualisiere ihn mit `git pull --ff-only` und lies die Übergabe. Bei lokalen Änderungen oder auseinanderlaufenden Branches zuerst die Abweichungen klären. Keine Arbeit überschreiben.
+Git überträgt nur versionierte und gepushte Änderungen. Sichere ein vorhandenes Backlog vor dem ersten Wechsel auf die neue Ignore-Regel separat und übertrage es bei Bedarf privat. Prüfe am bisherigen PC auch neue Dateien, committe die zusammengehörigen Änderungen und pushe den Arbeitsbranch nach Freigabe. Prüfe am Ziel-PC zuerst den Arbeitsbaum. Wechsle bei sauberem Arbeitsbaum auf denselben Branch, aktualisiere ihn mit `git pull --ff-only` und lies die lokal verfügbare Übergabe, sofern vorhanden. Bei lokalen Änderungen oder auseinanderlaufenden Branches zuerst die Abweichungen klären. Keine Arbeit überschreiben.
 
 Browserdaten bleiben im jeweiligen Browserprofil und beim jeweiligen Ursprung. Git überträgt weder Klassenlisten noch Anwesenheit, Termine oder persönliche Einstellungen aus dem Browserspeicher. Keine echten Schülerdaten, Speicherexporte oder personenbezogenen Testdaten ins Repository aufnehmen.
 
